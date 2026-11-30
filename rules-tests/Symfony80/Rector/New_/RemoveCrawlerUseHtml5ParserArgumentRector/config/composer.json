@@ -1,0 +1,5 @@
+{
+    "require": {
+        "symfony/dom-crawler": "^7.4"
+    }
+}
