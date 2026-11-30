@@ -123,6 +123,9 @@ use Rector\Symfony\Symfony81\Rector\StaticCall\AddFormatArgumentToIsValidRector;
 use Rector\Symfony\Symfony82\Rector\Class_\NarrowEventDispatcherAutowiringTypeRector;
 use Rector\Symfony\Symfony82\Rector\Class_\NarrowJsonStreamerAutowiringTypeRector;
 use Rector\Symfony\Symfony82\Rector\MethodCall\ScheduleWithToAddRector;
+use Rector\Symfony\Symfony82\Rector\New_\RemoveFirewallDispatcherArgumentRector;
+use Rector\Symfony\Symfony82\Rector\New_\RemoveFirewallListenerDispatcherArgumentRector;
+use Rector\Symfony\Symfony82\Rector\New_\RemoveScheduleDispatcherArgumentRector;
 use Rector\Symfony\Yaml\Rector\StaticCall\YamlFlagsToConstantRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeDeclarationRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddReturnTypeDeclarationRector;
@@ -389,6 +392,13 @@ return RectorConfig::configure()
 
         // symfony/scheduler 8.2
         ScheduleWithToAddRector::class,
+        RemoveScheduleDispatcherArgumentRector::class,
+
+        // symfony/security-bundle 8.2
+        RemoveFirewallListenerDispatcherArgumentRector::class,
+
+        // symfony/security-http 8.2
+        RemoveFirewallDispatcherArgumentRector::class,
 
         // symfony/dependency-injection 8.2
         NarrowEventDispatcherAutowiringTypeRector::class,

@@ -1,0 +1,5 @@
+{
+    "require": {
+        "symfony/security-bundle": "^8.2"
+    }
+}
