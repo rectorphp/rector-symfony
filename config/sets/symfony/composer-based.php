@@ -116,6 +116,7 @@ use Rector\Symfony\Symfony73\Rector\Class_\CommandHelpToAttributeRector;
 use Rector\Symfony\Symfony73\Rector\Class_\ConstraintOptionsToNamedArgumentsRector;
 use Rector\Symfony\Symfony73\Rector\Class_\GetFiltersAndFunctionsToAsTwigAttributeRector;
 use Rector\Symfony\Symfony73\Rector\MethodCall\NestedOptionsSetDefaultToSetOptionsRector;
+use Rector\Symfony\Symfony80\Rector\Class_\NarrowRateLimiterFactoryAutowiringTypeRector;
 use Rector\Symfony\Symfony80\Rector\Class_\RemoveEraseCredentialsRector;
 use Rector\Symfony\Symfony81\Rector\Expression\RequestBagPropertyAssignToReplaceRector;
 use Rector\Symfony\Symfony81\Rector\MethodCall\ConstraintValidatorValidateToValidateInContextRector;
@@ -381,6 +382,9 @@ return RectorConfig::configure()
 
         // symfony/options-resolver 7.3
         NestedOptionsSetDefaultToSetOptionsRector::class,
+
+        // symfony/rate-limiter 7.3
+        NarrowRateLimiterFactoryAutowiringTypeRector::class,
 
         // symfony/security-core 8.0
         RemoveEraseCredentialsRector::class,
