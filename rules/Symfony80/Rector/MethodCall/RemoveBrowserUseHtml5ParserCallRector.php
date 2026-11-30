@@ -8,6 +8,7 @@ use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\PropertyFetch;
+use PhpParser\Node\Expr\StaticPropertyFetch;
 use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\NodeVisitor;
@@ -75,7 +76,9 @@ CODE_SAMPLE
             // standalone call on a plain variable or property has no other effect
             if ($node->expr instanceof MethodCall
                 && $this->isUseHtml5ParserCall($node->expr)
-                && ($node->expr->var instanceof Variable || $node->expr->var instanceof PropertyFetch)) {
+                && ($node->expr->var instanceof Variable
+                    || $node->expr->var instanceof PropertyFetch
+                    || $node->expr->var instanceof StaticPropertyFetch)) {
                 return NodeVisitor::REMOVE_NODE;
             }
 
