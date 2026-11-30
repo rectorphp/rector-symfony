@@ -2792,6 +2792,20 @@ return RectorConfig::configure()
         ),
     ], 'symfony/dependency-injection', '>=7.3')
 
+    // symfony/security-core 7.3
+    ->withComposerBasedRule(ArgumentAdderRector::class, [
+        // @see https://github.com/symfony/symfony/blob/8.0/UPGRADE-8.0.md#securitycore
+        new ArgumentAdder(
+            'Symfony\Component\Security\Core\User\UserCheckerInterface',
+            'checkPostAuth',
+            1,
+            'token',
+            null,
+            new UnionType([new ObjectType('Symfony\Component\Security\Core\Authentication\Token\TokenInterface'), new NullType()]),
+            ArgumentAddingScope::SCOPE_CLASS_METHOD
+        ),
+    ], 'symfony/security-core', '>=7.3')
+
     // symfony/console 7.4
     ->withComposerBasedRule(RenameMethodRector::class, [
         new MethodCallRename('Symfony\Component\Console\Application', 'add', 'addCommand'),
