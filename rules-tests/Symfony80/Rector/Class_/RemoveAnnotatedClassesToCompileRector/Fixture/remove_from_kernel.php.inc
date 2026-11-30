@@ -11,6 +11,11 @@ abstract class RemoveFromKernel extends Kernel
         return ['App\\Controller\\'];
     }
 
+    public function setAnnotatedClassCache(array $annotatedClasses): void
+    {
+        parent::setAnnotatedClassCache($annotatedClasses);
+    }
+
     public function getProjectDir(): string
     {
         return __DIR__;
