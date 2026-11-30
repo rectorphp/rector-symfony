@@ -2836,6 +2836,18 @@ return RectorConfig::configure()
         ),
     ], 'symfony/json-streamer', '>=7.4')
 
+    // symfony/serializer 7.4
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.4/UPGRADE-7.4.md#serializer
+        'Symfony\Component\Serializer\Annotation\Context' => 'Symfony\Component\Serializer\Attribute\Context',
+        'Symfony\Component\Serializer\Annotation\DiscriminatorMap' => 'Symfony\Component\Serializer\Attribute\DiscriminatorMap',
+        'Symfony\Component\Serializer\Annotation\Groups' => 'Symfony\Component\Serializer\Attribute\Groups',
+        'Symfony\Component\Serializer\Annotation\Ignore' => 'Symfony\Component\Serializer\Attribute\Ignore',
+        'Symfony\Component\Serializer\Annotation\MaxDepth' => 'Symfony\Component\Serializer\Attribute\MaxDepth',
+        'Symfony\Component\Serializer\Annotation\SerializedName' => 'Symfony\Component\Serializer\Attribute\SerializedName',
+        'Symfony\Component\Serializer\Annotation\SerializedPath' => 'Symfony\Component\Serializer\Attribute\SerializedPath',
+    ], 'symfony/serializer', '>=7.4')
+
     // symfony/workflow 7.4
     ->withComposerBasedRule(RenameClassRector::class, [
         'Symfony\Bundle\FrameworkBundle\Command\WorkflowDumpCommand' => 'Symfony\Component\Workflow\Command\WorkflowDumpCommand',
