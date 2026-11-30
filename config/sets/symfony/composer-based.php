@@ -2744,7 +2744,7 @@ return RectorConfig::configure()
     // symfony/notifier 7.2
     ->withComposerBasedRule(RenameClassRector::class, [
         // @see https://github.com/symfony/symfony/blob/7.4/UPGRADE-7.2.md#notifier
-        'Symfony\Component\Mailer\Test\TransportFactoryTestCase' => 'Symfony\Component\Mailer\Test\AbstractTransportFactoryTestCase',
+        'Symfony\Component\Notifier\Test\TransportFactoryTestCase' => 'Symfony\Component\Notifier\Test\AbstractTransportFactoryTestCase',
     ], 'symfony/notifier', '>=7.2')
 
     // symfony/serializer 7.2
@@ -2827,12 +2827,6 @@ return RectorConfig::configure()
             'withAdditionalValueTransformer'
         ),
     ], 'symfony/json-streamer', '>=7.4')
-
-    // symfony/routing 7.4
-    ->withComposerBasedRule(RenameMethodRector::class, [
-        // @see https://github.com/symfony/symfony/pull/61358
-        new MethodCallRename('Symfony\Component\Routing\Attribute\Route', 'setEnv', 'setEnvs'),
-    ], 'symfony/routing', '>=7.4')
 
     // symfony/workflow 7.4
     ->withComposerBasedRule(RenameClassRector::class, [
