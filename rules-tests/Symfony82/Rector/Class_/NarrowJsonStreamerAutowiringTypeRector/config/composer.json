@@ -1,0 +1,5 @@
+{
+    "require": {
+        "symfony/json-streamer": "^8.2"
+    }
+}
