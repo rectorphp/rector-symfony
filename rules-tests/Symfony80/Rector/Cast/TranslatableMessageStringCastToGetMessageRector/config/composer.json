@@ -1,0 +1,5 @@
+{
+    "require": {
+        "symfony/translation": "^7.4"
+    }
+}
