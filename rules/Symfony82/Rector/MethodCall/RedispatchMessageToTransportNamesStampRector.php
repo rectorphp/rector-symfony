@@ -94,7 +94,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $new =$node->getArgs()[0]->value;
+        $new = $node->getArgs()[0]->value;
         if (! $new instanceof New_ || ! $this->isName($new->class, self::REDISPATCH_MESSAGE_CLASS)) {
             return null;
         }
