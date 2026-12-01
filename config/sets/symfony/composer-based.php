@@ -118,10 +118,12 @@ use Rector\Symfony\Symfony73\Rector\Class_\ConstraintOptionsToNamedArgumentsRect
 use Rector\Symfony\Symfony73\Rector\Class_\GetFiltersAndFunctionsToAsTwigAttributeRector;
 use Rector\Symfony\Symfony73\Rector\MethodCall\CommandSetCodeClosureTypesRector;
 use Rector\Symfony\Symfony73\Rector\MethodCall\NestedOptionsSetDefaultToSetOptionsRector;
+use Rector\Symfony\Symfony80\Rector\Attribute\TaggedLocatorToAutowireLocatorRector;
 use Rector\Symfony\Symfony80\Rector\Cast\TranslatableMessageStringCastToGetMessageRector;
 use Rector\Symfony\Symfony80\Rector\Class_\NarrowRateLimiterFactoryAutowiringTypeRector;
 use Rector\Symfony\Symfony80\Rector\Class_\RemoveAnnotatedClassesToCompileRector;
 use Rector\Symfony\Symfony80\Rector\Class_\RemoveEraseCredentialsRector;
+use Rector\Symfony\Symfony80\Rector\MethodCall\ApplicationAddToAddCommandRector;
 use Rector\Symfony\Symfony80\Rector\MethodCall\LintNullNamesToIgnoreUnknownVariablesFlagRector;
 use Rector\Symfony\Symfony80\Rector\MethodCall\RemoveBrowserUseHtml5ParserCallRector;
 use Rector\Symfony\Symfony80\Rector\MethodCall\RemoveCsvEncoderEscapeCharRector;
@@ -390,6 +392,9 @@ return RectorConfig::configure()
         // symfony/asset-mapper 7.1
         ImportMapConfigReaderSplitToImportMapEntryRector::class,
 
+        // symfony/dependency-injection 7.1
+        TaggedLocatorToAutowireLocatorRector::class,
+
         // symfony/expression-language 7.1
         LintNullNamesToIgnoreUnknownVariablesFlagRector::class,
 
@@ -428,6 +433,9 @@ return RectorConfig::configure()
 
         // symfony/browser-kit 7.4
         RemoveBrowserUseHtml5ParserCallRector::class,
+
+        // symfony/console 7.4
+        ApplicationAddToAddCommandRector::class,
 
         // symfony/dom-crawler 7.4
         RemoveCrawlerUseHtml5ParserArgumentRector::class,
@@ -2597,11 +2605,6 @@ return RectorConfig::configure()
     ], 'symfony/framework-bundle', '>=6.2')
 
     // symfony/http-foundation 6.2
-    ->withComposerBasedRule(RenameClassRector::class, [
-        // @see https://github.com/symfony/symfony/pull/47595
-        'Symfony\Component\HttpFoundation\ExpressionRequestMatcher' => 'Symfony\Component\HttpFoundation\RequestMatcher\ExpressionRequestMatcher',
-        'Symfony\Component\HttpFoundation\RequestMatcher' => 'Symfony\Component\HttpFoundation\ChainRequestMatcher',
-    ], 'symfony/http-foundation', '>=6.2')
     ->withComposerBasedRule(RenameMethodRector::class, [
         // @see https://github.com/symfony/symfony/pull/45034
         new MethodCallRename(
@@ -2821,11 +2824,6 @@ return RectorConfig::configure()
     ], 'symfony/dependency-injection', '>=7.0')
 
     // symfony/http-foundation 7.0
-    ->withComposerBasedRule(RenameClassRector::class, [
-        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#httpfoundation
-        'Symfony\Component\HttpFoundation\RequestMatcher' => 'Symfony\Component\HttpFoundation\ChainRequestMatcher',
-        'Symfony\Component\HttpFoundation\ExpressionRequestMatcher' => 'Symfony\Component\HttpFoundation\RequestMatcher\ExpressionRequestMatcher',
-    ], 'symfony/http-foundation', '>=7.0')
     ->withComposerBasedRule(RenameMethodRector::class, [
         new MethodCallRename('Symfony\Component\HttpFoundation\Request', 'getContentType', 'getContentTypeFormat'),
     ], 'symfony/http-foundation', '>=7.0')
@@ -2853,11 +2851,6 @@ return RectorConfig::configure()
     ], 'symfony/routing', '>=7.0')
 
     // symfony/serializer 7.0
-    ->withComposerBasedRule(RenameClassRector::class, [
-        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#frameworkbundle
-        'Symfony\Component\Serializer\Normalizer\ObjectNormalizer' => 'Symfony\Component\Serializer\Normalizer\NormalizerInterface',
-        'Symfony\Component\Serializer\Normalizer\PropertyNormalizer' => 'Symfony\Component\Serializer\Normalizer\NormalizerInterface',
-    ], 'symfony/serializer', '>=7.0')
     ->withComposerBasedRule(ArgumentAdderRector::class, [
         // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#serializer
         new ArgumentAdder(
@@ -2885,10 +2878,6 @@ return RectorConfig::configure()
         new RenameAttribute(
             'Symfony\Component\DependencyInjection\Attribute\TaggedIterator',
             'Symfony\Component\DependencyInjection\Attribute\AutowireIterator'
-        ),
-        new RenameAttribute(
-            'Symfony\Component\DependencyInjection\Attribute\TaggedLocator',
-            'Symfony\Component\DependencyInjection\Attribute\AutowireLocator'
         ),
     ], 'symfony/dependency-injection', '>=7.1')
 
@@ -2965,18 +2954,6 @@ return RectorConfig::configure()
         ),
     ], 'symfony/serializer', '>=7.1')
 
-    // symfony/mailer 7.2
-    ->withComposerBasedRule(RenameClassRector::class, [
-        // @see https://github.com/symfony/symfony/blob/7.4/UPGRADE-7.2.md#mailer
-        'Symfony\Component\Mailer\Test\TransportFactoryTestCase' => 'Symfony\Component\Mailer\Test\AbstractTransportFactoryTestCase',
-    ], 'symfony/mailer', '>=7.2')
-
-    // symfony/notifier 7.2
-    ->withComposerBasedRule(RenameClassRector::class, [
-        // @see https://github.com/symfony/symfony/blob/7.4/UPGRADE-7.2.md#notifier
-        'Symfony\Component\Notifier\Test\TransportFactoryTestCase' => 'Symfony\Component\Notifier\Test\AbstractTransportFactoryTestCase',
-    ], 'symfony/notifier', '>=7.2')
-
     // symfony/routing 7.2
     ->withComposerBasedRule(RenameMethodRector::class, [
         // @see https://github.com/symfony/symfony/blob/8.0/UPGRADE-8.0.md#routing
@@ -2994,9 +2971,6 @@ return RectorConfig::configure()
     ], 'symfony/serializer', '>=7.2')
 
     // symfony/translation 7.2
-    ->withComposerBasedRule(RenameClassRector::class, [
-        'Symfony\Component\Translation\Test\ProviderFactoryTestCase' => 'Symfony\Component\Translation\Test\AbstractProviderFactoryTestCase',
-    ], 'symfony/translation', '>=7.2')
     ->withComposerBasedRule(ArgumentRemoverRector::class, [
         // @see https://github.com/symfony/symfony/blob/8.0/UPGRADE-8.0.md#translation
         new ArgumentRemover('Symfony\Component\Translation\Loader\CsvFileLoader', 'setCsvControl', 2, null),
@@ -3089,16 +3063,6 @@ return RectorConfig::configure()
             ArgumentAddingScope::SCOPE_CLASS_METHOD
         ),
     ], 'symfony/security-core', '>=7.4')
-
-    // symfony/console 7.4
-    ->withComposerBasedRule(RenameMethodRector::class, [
-        new MethodCallRename('Symfony\Component\Console\Application', 'add', 'addCommand'),
-    ], 'symfony/console', '>=7.4')
-
-    // symfony/framework-bundle 7.4
-    ->withComposerBasedRule(RenameMethodRector::class, [
-        new MethodCallRename('Symfony\Bundle\FrameworkBundle\Console\Application', 'add', 'addCommand'),
-    ], 'symfony/framework-bundle', '>=7.4')
 
     // symfony/json-streamer 7.4
     ->withComposerBasedRule(RenameMethodRector::class, [
