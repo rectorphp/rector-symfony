@@ -15,6 +15,7 @@ use Rector\Exception\ShouldNotHappenException;
 use Rector\NodeNameResolver\NodeNameResolver;
 use Rector\PhpDocParser\NodeTraverser\SimpleCallableNodeTraverser;
 use Rector\PhpParser\Node\Value\ValueResolver;
+use Rector\Symfony\Utils\StringUtils;
 
 final readonly class ConsoleOptionAndArgumentMethodCallVariableReplacer
 {
@@ -48,7 +49,7 @@ final readonly class ConsoleOptionAndArgumentMethodCallVariableReplacer
 
             if ($firstArgValue instanceof ClassConstFetch || $firstArgValue instanceof ConstFetch) {
                 $variableName = $this->valueResolver->getValue($firstArgValue);
-                return new Variable(str_replace('-', '_', $variableName));
+                return new Variable(StringUtils::underscoreToCamelCase(strtolower((string) $variableName)));
             }
 
             if (! $firstArgValue instanceof String_) {
@@ -57,7 +58,7 @@ final readonly class ConsoleOptionAndArgumentMethodCallVariableReplacer
             }
 
             $variableName = $firstArgValue->value;
-            return new Variable(str_replace('-', '_', $variableName));
+            return new Variable(StringUtils::underscoreToCamelCase(strtolower($variableName)));
         });
     }
 }
