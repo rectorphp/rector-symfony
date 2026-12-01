@@ -33,6 +33,17 @@ use Rector\VersionBonding\ValueObject\ComposerPackageConstraint;
  */
 final class ParamConverterAttributeToMapEntityAttributeRector extends AbstractRector implements MinPhpVersionInterface, ComposerPackageConstraintInterface
 {
+    /**
+     * ParamConverter option keys whose MapEntity argument is named differently
+     *
+     * @var array<string, string>
+     */
+    private const array OPTION_TO_ARGUMENT_NAMES = [
+        'entity_manager' => 'objectManager',
+        'strip_null' => 'stripNull',
+        'evict_cache' => 'evictCache',
+    ];
+
     public function provideMinPhpVersion(): int
     {
         return PhpVersion::PHP_80;
@@ -167,6 +178,13 @@ CODE_SAMPLE
             unset($attribute->args[$exprIndex]);
         }
 
+        // MapEntity has no "isOptional", a nullable parameter type makes it optional
+        foreach ($attribute->args as $key => $arg) {
+            if ($arg->name instanceof Identifier && $arg->name->name === 'isOptional') {
+                unset($attribute->args[$key]);
+            }
+        }
+
         $attribute->args = array_merge($attribute->args, $newArguments);
         $attribute->name = new FullyQualified(SymfonyAnnotation::MAP_ENTITY);
 
@@ -196,7 +214,8 @@ CODE_SAMPLE
                     $probablyEntity = true;
                 }
 
-                $newArguments[] = new Arg($item->value, name: new Identifier($item->key->value));
+                $argumentName = self::OPTION_TO_ARGUMENT_NAMES[$item->key->value] ?? $item->key->value;
+                $newArguments[] = new Arg($item->value, name: new Identifier($argumentName));
             }
 
             if (! $probablyEntity) {

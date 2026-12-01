@@ -29,7 +29,7 @@ use Symfony\Component\Routing\Annotation\Route;
 class ReplaceParamConverterWithNamedArguments
 {
     #[Route('/documents/{document}')]
-    public function show(#[\Symfony\Bridge\Doctrine\Attribute\MapEntity(class: \Document::class, isOptional: true, mapping: ['document' => 'id'])]
+    public function show(#[\Symfony\Bridge\Doctrine\Attribute\MapEntity(class: \Document::class, mapping: ['document' => 'id'])]
     Document $document): Response
     {
         return new Response();
