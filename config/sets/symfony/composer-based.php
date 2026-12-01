@@ -131,6 +131,8 @@ use Rector\Symfony\Symfony80\Rector\New_\ChoiceListToChoicesNamedArgumentRector;
 use Rector\Symfony\Symfony80\Rector\New_\GroupSequenceValueKeyToListRector;
 use Rector\Symfony\Symfony80\Rector\New_\MastermindsParserToNativeParserRector;
 use Rector\Symfony\Symfony80\Rector\New_\RemoveCrawlerUseHtml5ParserArgumentRector;
+use Rector\Symfony\Symfony80\Rector\New_\RemovePersistentTokenUserClassArgumentRector;
+use Rector\Symfony\Symfony80\Rector\New_\RemoveRememberMeDetailsUserFqcnArgumentRector;
 use Rector\Symfony\Symfony80\Rector\New_\RemoveRememberMeTokenSecretArgumentRector;
 use Rector\Symfony\Symfony80\Rector\StaticCall\ImportMapConfigReaderSplitToImportMapEntryRector;
 use Rector\Symfony\Symfony81\Rector\Expression\RequestBagPropertyAssignToReplaceRector;
@@ -431,6 +433,12 @@ return RectorConfig::configure()
 
         // symfony/routing 7.4
         RouteAttributeGetterToPropertyRector::class,
+
+        // symfony/security-core 7.4
+        RemovePersistentTokenUserClassArgumentRector::class,
+
+        // symfony/security-http 7.4
+        RemoveRememberMeDetailsUserFqcnArgumentRector::class,
 
         // symfony/serializer 7.4
         SerializerAttributeGetterToPropertyRector::class,
@@ -2742,6 +2750,58 @@ return RectorConfig::configure()
             'Symfony\Component\Routing\Attribute\Route'
         ),
     ], 'symfony/routing', '>=6.4')
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#routing
+        'Symfony\Component\Routing\Loader\AnnotationClassLoader' => 'Symfony\Component\Routing\Loader\AttributeClassLoader',
+        'Symfony\Component\Routing\Loader\AnnotationDirectoryLoader' => 'Symfony\Component\Routing\Loader\AttributeDirectoryLoader',
+        'Symfony\Component\Routing\Loader\AnnotationFileLoader' => 'Symfony\Component\Routing\Loader\AttributeFileLoader',
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#frameworkbundle
+        'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\AddExpressionLanguageProvidersPass' => 'Symfony\Component\Routing\DependencyInjection\AddExpressionLanguageProvidersPass',
+    ], 'symfony/routing', '>=6.4')
+
+    // symfony/doctrine-bridge 6.4
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#doctrinebridge
+        'Symfony\Bridge\Doctrine\SchemaListener\DoctrineDbalCacheAdapterSchemaSubscriber' => 'Symfony\Bridge\Doctrine\SchemaListener\DoctrineDbalCacheAdapterSchemaListener',
+        'Symfony\Bridge\Doctrine\SchemaListener\MessengerTransportDoctrineSchemaSubscriber' => 'Symfony\Bridge\Doctrine\SchemaListener\MessengerTransportDoctrineSchemaListener',
+        'Symfony\Bridge\Doctrine\SchemaListener\RememberMeTokenProviderDoctrineSchemaSubscriber' => 'Symfony\Bridge\Doctrine\SchemaListener\RememberMeTokenProviderDoctrineSchemaListener',
+    ], 'symfony/doctrine-bridge', '>=6.4')
+
+    // symfony/framework-bundle 6.4
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#frameworkbundle
+        'Symfony\Bundle\FrameworkBundle\Routing\AnnotatedRouteControllerLoader' => 'Symfony\Bundle\FrameworkBundle\Routing\AttributeRouteControllerLoader',
+    ], 'symfony/framework-bundle', '>=6.4')
+
+    // symfony/serializer 6.4
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#serializer
+        'Symfony\Component\Serializer\Mapping\Loader\AnnotationLoader' => 'Symfony\Component\Serializer\Mapping\Loader\AttributeLoader',
+    ], 'symfony/serializer', '>=6.4')
+
+    // symfony/translation 6.4
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#frameworkbundle
+        'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\DataCollectorTranslatorPass' => 'Symfony\Component\Translation\DependencyInjection\DataCollectorTranslatorPass',
+        'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\LoggingTranslatorPass' => 'Symfony\Component\Translation\DependencyInjection\LoggingTranslatorPass',
+    ], 'symfony/translation', '>=6.4')
+
+    // symfony/validator 6.4
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#validator
+        'Symfony\Component\Validator\Mapping\Loader\AnnotationLoader' => 'Symfony\Component\Validator\Mapping\Loader\AttributeLoader',
+    ], 'symfony/validator', '>=6.4')
+    ->withComposerBasedRule(RenameMethodRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#validator
+        new MethodCallRename('Symfony\Component\Validator\ValidatorBuilder', 'enableAnnotationMapping', 'enableAttributeMapping'),
+        new MethodCallRename('Symfony\Component\Validator\ValidatorBuilder', 'disableAnnotationMapping', 'disableAttributeMapping'),
+    ], 'symfony/validator', '>=6.4')
+
+    // symfony/workflow 6.4
+    ->withComposerBasedRule(RenameClassRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#frameworkbundle
+        'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\WorkflowGuardListenerPass' => 'Symfony\Component\Workflow\DependencyInjection\WorkflowGuardListenerPass',
+    ], 'symfony/workflow', '>=6.4')
 
     // symfony/contracts 7.0
     ->withComposerBasedRule(AnnotationToAttributeRector::class, [
@@ -2765,6 +2825,20 @@ return RectorConfig::configure()
     ->withComposerBasedRule(RenameMethodRector::class, [
         new MethodCallRename('Symfony\Component\HttpFoundation\Request', 'getContentType', 'getContentTypeFormat'),
     ], 'symfony/http-foundation', '>=7.0')
+
+    // symfony/http-kernel 7.0
+    ->withComposerBasedRule(ArgumentAdderRector::class, [
+        // @see https://github.com/symfony/symfony/blob/7.0/UPGRADE-7.0.md#httpkernel
+        new ArgumentAdder(
+            'Symfony\Component\HttpKernel\CacheWarmer\WarmableInterface',
+            'warmUp',
+            1,
+            'buildDir',
+            null,
+            new UnionType([new StringType(), new NullType()]),
+            ArgumentAddingScope::SCOPE_CLASS_METHOD
+        ),
+    ], 'symfony/http-kernel', '>=7.0')
 
     // symfony/routing 7.0
     ->withComposerBasedRule(RenameAttributeRector::class, [

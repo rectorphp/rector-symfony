@@ -88,7 +88,7 @@ CODE_SAMPLE
             return null;
         }
 
-        $firstArg = $node->args[0];
+        $firstArg = $node->args[0] ?? null;
         if (! $firstArg instanceof Arg) {
             return null;
         }
