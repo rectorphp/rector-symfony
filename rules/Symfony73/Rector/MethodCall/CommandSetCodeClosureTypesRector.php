@@ -6,6 +6,7 @@ namespace Rector\Symfony\Symfony73\Rector\MethodCall;
 
 use PhpParser\Node;
 use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\ArrowFunction;
 use PhpParser\Node\Expr\ClassConstFetch;
 use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Expr\MethodCall;
@@ -51,7 +52,7 @@ final class CommandSetCodeClosureTypesRector extends AbstractRector implements C
     public function getRuleDefinition(): RuleDefinition
     {
         return new RuleDefinition(
-            'Add input/output param types and int return type to closure passed to Command::setCode()',
+            'Add input/output param types and int return type to closure or arrow function passed to Command::setCode()',
             [
                 new CodeSample(
                     <<<'CODE_SAMPLE'
@@ -93,7 +94,7 @@ CODE_SAMPLE
         }
 
         $closure = $node->getArgs()[0]->value;
-        if (! $closure instanceof Closure) {
+        if (! $closure instanceof Closure && ! $closure instanceof ArrowFunction) {
             return null;
         }
 
@@ -127,8 +128,18 @@ CODE_SAMPLE
         return $node;
     }
 
-    private function refactorReturnType(Closure $closure): bool
+    private function refactorReturnType(Closure|ArrowFunction $closure): bool
     {
+        if ($closure instanceof ArrowFunction) {
+            if (! $this->getType($closure->expr)->isInteger()->yes()) {
+                return false;
+            }
+
+            $closure->returnType = new Identifier('int');
+
+            return true;
+        }
+
         if ($this->betterNodeFinder->hasInstancesOfInFunctionLikeScoped($closure, [Yield_::class, YieldFrom::class])) {
             return false;
         }
