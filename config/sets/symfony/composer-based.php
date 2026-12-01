@@ -125,6 +125,8 @@ use Rector\Symfony\Symfony80\Rector\MethodCall\RemoveBrowserUseHtml5ParserCallRe
 use Rector\Symfony\Symfony80\Rector\MethodCall\RemoveCsvEncoderEscapeCharRector;
 use Rector\Symfony\Symfony80\Rector\MethodCall\RouteAttributeGetterToPropertyRector;
 use Rector\Symfony\Symfony80\Rector\MethodCall\SerializerAttributeGetterToPropertyRector;
+use Rector\Symfony\Symfony80\Rector\New_\AddRequireTldToUrlConstraintRector;
+use Rector\Symfony\Symfony80\Rector\New_\ChoiceListToChoicesNamedArgumentRector;
 use Rector\Symfony\Symfony80\Rector\New_\GroupSequenceValueKeyToListRector;
 use Rector\Symfony\Symfony80\Rector\New_\MastermindsParserToNativeParserRector;
 use Rector\Symfony\Symfony80\Rector\New_\RemoveCrawlerUseHtml5ParserArgumentRector;
@@ -387,6 +389,9 @@ return RectorConfig::configure()
         // symfony/http-kernel 7.1
         RemoveAnnotatedClassesToCompileRector::class,
 
+        // symfony/validator 7.1
+        AddRequireTldToUrlConstraintRector::class,
+
         // symfony/http-foundation 7.2
         PushRequestToRequestStackConstructorRector::class,
 
@@ -433,6 +438,7 @@ return RectorConfig::configure()
 
         // symfony/validator 7.4
         GroupSequenceValueKeyToListRector::class,
+        ChoiceListToChoicesNamedArgumentRector::class,
 
         // symfony/security-core 8.0
         RemoveEraseCredentialsRector::class,
