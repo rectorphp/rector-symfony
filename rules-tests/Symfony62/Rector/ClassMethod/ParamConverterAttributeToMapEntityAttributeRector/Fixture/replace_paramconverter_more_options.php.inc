@@ -29,7 +29,7 @@ use Symfony\Component\Routing\Annotation\Route;
 class ReplaceParamConverterWithMoreOptions
 {
     #[Route('/blog/{date}/{slug}')]
-    public function show(#[\Symfony\Bridge\Doctrine\Attribute\MapEntity(exclude: ['date'], entity_manager: 'foo')]
+    public function show(#[\Symfony\Bridge\Doctrine\Attribute\MapEntity(exclude: ['date'], objectManager: 'foo')]
     Post $post, \DateTime $date): Response
     {
         return new Response();
