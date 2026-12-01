@@ -110,6 +110,7 @@ use Rector\Symfony\Symfony63\Rector\Class_\ParamAndEnvAttributeRector;
 use Rector\Symfony\Symfony63\Rector\Class_\SignalableCommandInterfaceReturnTypeRector;
 use Rector\Symfony\Symfony70\Rector\Class_\AddGetSupportedTypesToNormalizerRector;
 use Rector\Symfony\Symfony70\Rector\Class_\CacheableSupportsMethodToGetSupportedTypesRector;
+use Rector\Symfony\Symfony70\Rector\MethodCall\GetNestedExceptionsToGetWrappedExceptionsRector;
 use Rector\Symfony\Symfony72\Rector\StmtsAwareInterface\PushRequestToRequestStackConstructorRector;
 use Rector\Symfony\Symfony73\Rector\Class_\AddVoteArgumentToVoteOnAttributeRector;
 use Rector\Symfony\Symfony73\Rector\Class_\AuthorizationCheckerToAccessDecisionManagerInVoterRector;
@@ -124,6 +125,7 @@ use Rector\Symfony\Symfony80\Rector\Cast\TranslatableMessageStringCastToGetMessa
 use Rector\Symfony\Symfony80\Rector\Class_\NarrowRateLimiterFactoryAutowiringTypeRector;
 use Rector\Symfony\Symfony80\Rector\Class_\RemoveAnnotatedClassesToCompileRector;
 use Rector\Symfony\Symfony80\Rector\Class_\RemoveEraseCredentialsRector;
+use Rector\Symfony\Symfony80\Rector\MethodCall\AddDefaultProtocolToUrlTypeRector;
 use Rector\Symfony\Symfony80\Rector\MethodCall\ApplicationAddToAddCommandRector;
 use Rector\Symfony\Symfony80\Rector\MethodCall\LintNullNamesToIgnoreUnknownVariablesFlagRector;
 use Rector\Symfony\Symfony80\Rector\MethodCall\RemoveBrowserUseHtml5ParserCallRector;
@@ -387,6 +389,9 @@ return RectorConfig::configure()
         // symfony/framework-bundle 6.4
         EnableValidationAttributesRector::class,
 
+        // symfony/messenger 6.4
+        GetNestedExceptionsToGetWrappedExceptionsRector::class,
+
         // symfony/serializer 7.0
         CacheableSupportsMethodToGetSupportedTypesRector::class,
         AddGetSupportedTypesToNormalizerRector::class,
@@ -396,6 +401,9 @@ return RectorConfig::configure()
 
         // symfony/dependency-injection 7.1
         TaggedLocatorToAutowireLocatorRector::class,
+
+        // symfony/form 7.1
+        AddDefaultProtocolToUrlTypeRector::class,
 
         // symfony/expression-language 7.1
         LintNullNamesToIgnoreUnknownVariablesFlagRector::class,
