@@ -108,6 +108,7 @@ use Rector\Symfony\Symfony62\Rector\ClassMethod\ClassMethod\ArgumentValueResolve
 use Rector\Symfony\Symfony62\Rector\ClassMethod\ParamConverterAttributeToMapEntityAttributeRector;
 use Rector\Symfony\Symfony63\Rector\Class_\ParamAndEnvAttributeRector;
 use Rector\Symfony\Symfony63\Rector\Class_\SignalableCommandInterfaceReturnTypeRector;
+use Rector\Symfony\Symfony70\Rector\Class_\AddGetSupportedTypesToNormalizerRector;
 use Rector\Symfony\Symfony70\Rector\Class_\CacheableSupportsMethodToGetSupportedTypesRector;
 use Rector\Symfony\Symfony72\Rector\StmtsAwareInterface\PushRequestToRequestStackConstructorRector;
 use Rector\Symfony\Symfony73\Rector\Class_\AddVoteArgumentToVoteOnAttributeRector;
@@ -388,6 +389,7 @@ return RectorConfig::configure()
 
         // symfony/serializer 7.0
         CacheableSupportsMethodToGetSupportedTypesRector::class,
+        AddGetSupportedTypesToNormalizerRector::class,
 
         // symfony/asset-mapper 7.1
         ImportMapConfigReaderSplitToImportMapEntryRector::class,
