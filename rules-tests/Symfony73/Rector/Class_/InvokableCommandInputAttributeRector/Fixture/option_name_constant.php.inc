@@ -60,8 +60,8 @@ final class OptionNameConstant
         $someOption
     ): int
     {
-        $someArgument = $some_argument;
-        $someOption = $some_option;
+        $someArgument = $someArgument;
+        $someOption = $someOption;
         // ...
         return 1;
     }

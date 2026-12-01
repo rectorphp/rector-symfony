@@ -23,6 +23,7 @@ use Rector\StaticTypeMapper\StaticTypeMapper;
 use Rector\Symfony\Enum\SymfonyAttribute;
 use Rector\Symfony\Symfony73\ValueObject\CommandArgument;
 use Rector\Symfony\Symfony73\ValueObject\CommandOption;
+use Rector\Symfony\Utils\StringUtils;
 
 final readonly class CommandInvokeParamsFactory
 {
@@ -54,7 +55,7 @@ final readonly class CommandInvokeParamsFactory
         $argumentParams = [];
 
         foreach ($commandArguments as $commandArgument) {
-            $variableName = $this->createCamelCase($commandArgument->getNameValue());
+            $variableName = StringUtils::underscoreToCamelCase(strtolower($commandArgument->getNameValue()));
             $argumentParam = new Param(new Variable($variableName));
 
             $this->decorateParamType($argumentParam, $commandArgument);
@@ -96,7 +97,7 @@ final readonly class CommandInvokeParamsFactory
         $optionParams = [];
 
         foreach ($commandOptions as $commandOption) {
-            $variableName = $this->createCamelCase($commandOption->getNameValue());
+            $variableName = StringUtils::underscoreToCamelCase(strtolower($commandOption->getNameValue()));
             $optionParam = new Param(new Variable($variableName));
 
             if ($commandOption->getDefault() instanceof Expr) {
@@ -129,18 +130,6 @@ final readonly class CommandInvokeParamsFactory
         }
 
         return $optionParams;
-    }
-
-    private function createCamelCase(string $value): string
-    {
-        // Replace dashes/underscores with spaces
-        $value = str_replace(['-', '_'], ' ', strtolower($value));
-
-        // Capitalize each word, then remove spaces
-        $value = str_replace(' ', '', ucwords($value));
-
-        // Lowercase first character to make it camelCase
-        return lcfirst($value);
     }
 
     private function isOptionalArgument(CommandArgument $commandArgument): bool

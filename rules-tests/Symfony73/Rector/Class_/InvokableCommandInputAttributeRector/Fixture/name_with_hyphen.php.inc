@@ -50,8 +50,8 @@ class NameWithHyphen
         $optionWithHyphen
     ): int
     {
-        $argument = $argument_with_hyphen;
-        $option = $option_with_hyphen;
+        $argument = $argumentWithHyphen;
+        $option = $optionWithHyphen;
         return Command::SUCCESS;
     }
 }
