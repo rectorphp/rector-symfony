@@ -3158,12 +3158,6 @@ return RectorConfig::configure()
         ),
     ], 'symfony/serializer', '>=8.1')
 
-    // symfony/doctrine-bridge 8.2
-    ->withComposerBasedRule(RenameClassRector::class, [
-        // @see https://github.com/symfony/symfony/blob/8.2/UPGRADE-8.2.md#doctrinebridge
-        'Symfony\Bridge\Doctrine\Messenger\DoctrineCloseConnectionMiddleware' => 'Symfony\Bridge\Doctrine\Messenger\DoctrineDbalCloseConnectionMiddleware',
-    ], 'symfony/doctrine-bridge', '>=8.2')
-
     // symfony/dependency-injection 8.2
     ->withComposerBasedRule(ArgumentAdderRector::class, [
         // @see https://github.com/symfony/symfony/blob/8.2/UPGRADE-8.2.md#dependencyinjection
