@@ -109,6 +109,10 @@ CODE_SAMPLE
             return null;
         }
 
+        if ($this->isBaseClass($node)) {
+            return null;
+        }
+
         $getSubscribedEventsClassMethod = $node->getMethod('getSubscribedEvents');
         if (! $getSubscribedEventsClassMethod instanceof ClassMethod) {
             return null;
@@ -139,6 +143,28 @@ CODE_SAMPLE
         ));
 
         return $node;
+    }
+
+    /**
+     * Children inherit the subscriber interface and may override listener methods, which drops their attributes
+     */
+    private function isBaseClass(Class_ $class): bool
+    {
+        if ($class->isAbstract()) {
+            return true;
+        }
+
+        if ($class->isFinal()) {
+            return false;
+        }
+
+        foreach ($class->getProperties() as $property) {
+            if ($property->isProtected()) {
+                return true;
+            }
+        }
+
+        return array_any($class->getMethods(), fn (ClassMethod $classMethod): bool => $classMethod->isProtected());
     }
 
     private function isFormEvent(Expr $eventExpr): bool

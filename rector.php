@@ -31,7 +31,7 @@ return RectorConfig::configure()
         // marked as skipped
         ReturnNeverTypeRector::class => ['*/tests/*'],
     ])
-    ->withConfiguredRule(StringClassNameToClassConstantRector::class, ['Symfony\*', 'Twig_*', 'Twig*'])
+    ->withConfiguredRule(StringClassNameToClassConstantRector::class, ['Symfony\*', 'Twig_*', 'Twig*', 'PHPUnit\*'])
     ->withPhpSets()
     ->withPreparedSets(
         deadCode: true,
