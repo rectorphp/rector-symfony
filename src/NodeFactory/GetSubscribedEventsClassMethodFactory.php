@@ -241,14 +241,14 @@ final readonly class GetSubscribedEventsClassMethodFactory
 
     private function createEventItem(EventListenerTag $eventListenerTag): ArrayItem
     {
-        if ($eventListenerTag->getPriority() !== 0) {
-            $methodNameWithPriorityArray = new Array_();
-            $methodNameWithPriorityArray->items[] = new ArrayItem(new String_($eventListenerTag->getMethod()));
-            $methodNameWithPriorityArray->items[] = new ArrayItem(new Int_($eventListenerTag->getPriority()));
+        // each listener needs its own array, otherwise the 2nd method name is read as priority
+        $methodNameWithPriorityArray = new Array_();
+        $methodNameWithPriorityArray->items[] = new ArrayItem(new String_($eventListenerTag->getMethod()));
 
-            return new ArrayItem($methodNameWithPriorityArray);
+        if ($eventListenerTag->getPriority() !== 0) {
+            $methodNameWithPriorityArray->items[] = new ArrayItem(new Int_($eventListenerTag->getPriority()));
         }
 
-        return new ArrayItem(new String_($eventListenerTag->getMethod()));
+        return new ArrayItem($methodNameWithPriorityArray);
     }
 }
