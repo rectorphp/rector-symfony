@@ -41,7 +41,7 @@ class MultipleMethodsEventSubscriber implements \Symfony\Component\EventDispatch
      */
     public static function getSubscribedEvents(): array
     {
-        return ['single_event' => 'singles', 'multi_event' => ['callMe', 'meToo']];
+        return ['single_event' => 'singles', 'multi_event' => [['callMe'], ['meToo']]];
     }
 }
 
