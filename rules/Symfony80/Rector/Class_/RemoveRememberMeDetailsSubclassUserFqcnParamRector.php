@@ -98,6 +98,10 @@ CODE_SAMPLE
             return null;
         }
 
+        if ($parentConstructStaticCall->isFirstClassCallable()) {
+            return null;
+        }
+
         array_shift($constructClassMethod->params);
         $parentConstructStaticCall->args = array_slice($parentConstructStaticCall->args, 1, 3);
 

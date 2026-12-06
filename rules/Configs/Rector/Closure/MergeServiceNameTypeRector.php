@@ -97,6 +97,10 @@ CODE_SAMPLE
                 return null;
             }
 
+            if ($node->isFirstClassCallable()) {
+                return null;
+            }
+
             // must be exactly 2 args
             if (count($node->args) !== 2) {
                 return null;

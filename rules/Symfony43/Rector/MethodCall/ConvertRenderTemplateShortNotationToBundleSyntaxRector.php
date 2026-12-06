@@ -91,6 +91,10 @@ CODE_SAMPLE
             return null;
         }
 
+        if ($node->isFirstClassCallable()) {
+            return null;
+        }
+
         $objectType = $this->nodeTypeResolver->getType($node->var);
         $controllerType = new ObjectType(SymfonyClass::CONTROLLER);
         if (! $controllerType->isSuperTypeOf($objectType)->yes()) {
