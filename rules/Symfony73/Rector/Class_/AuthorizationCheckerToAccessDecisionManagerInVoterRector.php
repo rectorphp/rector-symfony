@@ -18,6 +18,7 @@ use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\Node\Stmt\Function_;
 use PhpParser\NodeVisitor;
 use PHPStan\Type\ObjectType;
+use Rector\PhpParser\Node\BetterNodeFinder;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
@@ -33,6 +34,11 @@ final class AuthorizationCheckerToAccessDecisionManagerInVoterRector extends Abs
     private const string AUTHORIZATION_CHECKER_PROPERTY = 'authorizationChecker';
 
     private const string ACCESS_DECISION_MANAGER_PROPERTY = 'accessDecisionManager';
+
+    public function __construct(
+        private readonly BetterNodeFinder $betterNodeFinder
+    ) {
+    }
 
     public function provideComposerPackageConstraint(): ComposerPackageConstraint
     {
@@ -102,6 +108,17 @@ CODE_SAMPLE
             return null;
         }
 
+        // isGranted(...) closure cannot be turned into decide(), as args differ
+        $voteMethod = $node->getMethod('voteOnAttribute');
+        if ($voteMethod instanceof ClassMethod && $this->betterNodeFinder->findFirst(
+            $voteMethod,
+            fn (Node $subNode): bool => $subNode instanceof MethodCall
+                && $subNode->isFirstClassCallable()
+                && $this->isName($subNode->name, 'isGranted')
+        ) instanceof Node) {
+            return null;
+        }
+
         $hasChanged = false;
         $renamedProperties = [];
 
@@ -153,7 +170,6 @@ CODE_SAMPLE
         }
 
         // 3) Replace isGranted() with decide()
-        $voteMethod = $node->getMethod('voteOnAttribute');
         if ($voteMethod instanceof ClassMethod) {
             $this->traverseNodesWithCallable(
                 $voteMethod,

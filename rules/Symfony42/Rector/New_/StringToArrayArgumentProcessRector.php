@@ -84,6 +84,10 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Node
     {
+        if ($node->isFirstClassCallable()) {
+            return null;
+        }
+
         $expr = $node instanceof New_ ? $node->class : $node->var;
 
         if ($this->isObjectType($expr, new ObjectType('Symfony\Component\Process\Process'))) {
