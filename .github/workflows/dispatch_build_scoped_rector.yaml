@@ -2,18 +2,18 @@
 # with the freshly merged rector-symfony main
 name: Dispatch Build Scoped Rector
 
-# pull_request_target fires on merge even for fork PRs and, unlike "push",
-# is not suppressed when the merge commit is pushed with GITHUB_TOKEN
+# "push" instead of "pull_request_target", as GitHub restricts pull_request_target
+# on public repositories by default, which fails the run on startup
 on:
-    pull_request_target:
-        types:
-            - closed
+    push:
+        branches:
+            - main
     workflow_dispatch: null
 
 jobs:
     dispatch_build_scoped_rector:
-        # only for this repository, not forks; and only on a merged PR (not a plain close)
-        if: github.repository == 'rectorphp/rector-symfony' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true)
+        # only for this repository, not forks
+        if: github.repository == 'rectorphp/rector-symfony'
 
         runs-on: ubuntu-latest
         timeout-minutes: 10
