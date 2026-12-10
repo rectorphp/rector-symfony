@@ -222,7 +222,7 @@ CODE_SAMPLE
                     return null;
                 }
 
-                if ($node->isFirstClassCallable() || ! isset($node->getArgs()[0])) {
+                if ($node->isPartialFunctionApplication() || ! isset($node->getArgs()[0])) {
                     return null;
                 }
 

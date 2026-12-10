@@ -199,7 +199,7 @@ CODE_SAMPLE
 
     private function handleIsGranted(MethodCall $methodCall): BooleanOr|null|MethodCall
     {
-        if ($methodCall->isFirstClassCallable()) {
+        if ($methodCall->isPartialFunctionApplication()) {
             return null;
         }
 

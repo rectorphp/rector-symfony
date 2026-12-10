@@ -65,7 +65,7 @@ final readonly class ThisGetTypeMatcher
 
     private function matchGetExpr(MethodCall $methodCall): ?Expr
     {
-        if ($methodCall->isFirstClassCallable()) {
+        if ($methodCall->isPartialFunctionApplication()) {
             return null;
         }
 

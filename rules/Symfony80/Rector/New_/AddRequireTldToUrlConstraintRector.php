@@ -83,7 +83,7 @@ CODE_SAMPLE
     public function refactor(Node $node): ?Node
     {
         if ($node instanceof New_) {
-            if ($node->isFirstClassCallable() || ! $this->isName($node->class, self::URL_CLASS)) {
+            if ($node->isPartialFunctionApplication() || ! $this->isName($node->class, self::URL_CLASS)) {
                 return null;
             }
         } elseif (! $this->isName($node->name, self::URL_CLASS)) {

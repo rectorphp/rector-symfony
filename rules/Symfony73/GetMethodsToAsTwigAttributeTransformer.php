@@ -373,7 +373,7 @@ final readonly class GetMethodsToAsTwigAttributeTransformer
         }
 
         $new = $arrayItem->value;
-        if ($new->isFirstClassCallable()) {
+        if ($new->isPartialFunctionApplication()) {
             return null;
         }
 
