@@ -81,7 +81,7 @@ final class AddFormatArgumentToIsValidRector extends AbstractRector implements C
             return null;
         }
 
-        if ($node->isFirstClassCallable()) {
+        if ($node->isPartialFunctionApplication()) {
             return null;
         }
 

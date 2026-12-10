@@ -98,7 +98,7 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($parentConstructStaticCall->isFirstClassCallable()) {
+        if ($parentConstructStaticCall->isPartialFunctionApplication()) {
             return null;
         }
 

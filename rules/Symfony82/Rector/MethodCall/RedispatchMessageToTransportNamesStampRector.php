@@ -90,7 +90,7 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($node->isFirstClassCallable() || count($node->getArgs()) !== 1) {
+        if ($node->isPartialFunctionApplication() || count($node->getArgs()) !== 1) {
             return null;
         }
 
@@ -99,7 +99,7 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($new->isFirstClassCallable() || count($new->getArgs()) !== 2) {
+        if ($new->isPartialFunctionApplication() || count($new->getArgs()) !== 2) {
             return null;
         }
 

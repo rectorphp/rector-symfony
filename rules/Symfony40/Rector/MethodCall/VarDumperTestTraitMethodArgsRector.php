@@ -60,7 +60,7 @@ final class VarDumperTestTraitMethodArgsRector extends AbstractRector implements
             return null;
         }
 
-        if ($node->isFirstClassCallable()) {
+        if ($node->isPartialFunctionApplication()) {
             return null;
         }
 

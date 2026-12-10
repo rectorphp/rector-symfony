@@ -108,7 +108,7 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?StaticCall
     {
-        if ($node->isFirstClassCallable()) {
+        if ($node->isPartialFunctionApplication()) {
             return null;
         }
 

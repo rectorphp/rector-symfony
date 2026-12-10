@@ -129,7 +129,7 @@ CODE_SAMPLE
                 return null;
             }
 
-            if ($node->isFirstClassCallable()) {
+            if ($node->isPartialFunctionApplication()) {
                 return null;
             }
 
@@ -190,7 +190,7 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($methodCall->isFirstClassCallable()) {
+        if ($methodCall->isPartialFunctionApplication()) {
             return null;
         }
 
@@ -217,7 +217,7 @@ CODE_SAMPLE
             return false;
         }
 
-        if ($serviceArgExpr->isFirstClassCallable()) {
+        if ($serviceArgExpr->isPartialFunctionApplication()) {
             return false;
         }
 

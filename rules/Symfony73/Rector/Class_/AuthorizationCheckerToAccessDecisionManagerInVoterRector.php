@@ -114,7 +114,7 @@ CODE_SAMPLE
         if ($voteMethod instanceof ClassMethod && $this->betterNodeFinder->findFirst(
             $voteMethod,
             fn (Node $subNode): bool => $subNode instanceof MethodCall
-                && $subNode->isFirstClassCallable()
+                && $subNode->isPartialFunctionApplication()
                 && $this->isName($subNode->name, 'isGranted')
         ) instanceof Node) {
             return null;

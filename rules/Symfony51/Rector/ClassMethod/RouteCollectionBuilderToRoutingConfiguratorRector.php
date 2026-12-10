@@ -112,7 +112,7 @@ CODE_SAMPLE
         if ($this->betterNodeFinder->findFirst(
             (array) $configureRoutesClassMethod->stmts,
             fn (Node $subNode): bool => $subNode instanceof MethodCall
-                && $subNode->isFirstClassCallable()
+                && $subNode->isPartialFunctionApplication()
                 && $this->isName($subNode->name, 'add')
         ) instanceof Node) {
             return null;
