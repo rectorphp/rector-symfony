@@ -77,7 +77,7 @@ final readonly class ThisGetTypeMatcher
             return null;
         }
 
-        if (count($methodCall->getArgs()) !== 1) {
+        if (count($methodCall->getRawArgs()) !== 1) {
             return null;
         }
 

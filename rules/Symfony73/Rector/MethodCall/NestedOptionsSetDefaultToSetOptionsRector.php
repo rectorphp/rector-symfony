@@ -72,7 +72,7 @@ CODE_SAMPLE
             return null;
         }
 
-        if ($node->isPartialFunctionApplication() || count($node->getArgs()) !== 2) {
+        if ($node->isPartialFunctionApplication() || count($node->getRawArgs()) !== 2) {
             return null;
         }
 
