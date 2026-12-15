@@ -86,6 +86,7 @@ use Rector\Symfony\Symfony51\Rector\ClassMethod\RouteCollectionBuilderToRoutingC
 use Rector\Symfony\Symfony51\Rector\StaticCall\ResponseCreateToNewRector;
 use Rector\Symfony\Symfony51\Rector\String_\PreviousAdminRoleToIsImpersonatorRector;
 use Rector\Symfony\Symfony52\Rector\Attribute\EmailModeToConstantRector;
+use Rector\Symfony\Symfony52\Rector\Attribute\IpVersionToConstantRector;
 use Rector\Symfony\Symfony52\Rector\MethodCall\DefinitionAliasSetPrivateToSetPublicRector;
 use Rector\Symfony\Symfony52\Rector\MethodCall\FormBuilderSetDataMapperRector;
 use Rector\Symfony\Symfony52\Rector\MethodCall\ReflectionExtractorEnableMagicCallExtractorRector;
@@ -338,6 +339,7 @@ return RectorConfig::configure()
 
         // symfony/validator 5.2
         EmailModeToConstantRector::class,
+        IpVersionToConstantRector::class,
         LoadValidatorMetadataToAttributeRector::class,
         ValidatorBuilderEnableAnnotationMappingRector::class,
 
