@@ -28,6 +28,14 @@ final class SymfonyClass
 
     public const string VALIDATOR_INTERFACE = 'Symfony\Component\Validator\Validator\ValidatorInterface';
 
+    public const string CONTEXTUAL_VALIDATOR_INTERFACE = 'Symfony\Component\Validator\Validator\ContextualValidatorInterface';
+
+    public const string CONSTRAINT_VALIDATOR = 'Symfony\Component\Validator\ConstraintValidator';
+
+    public const string CONSTRAINT_VALIDATOR_INTERFACE = 'Symfony\Component\Validator\ConstraintValidatorInterface';
+
+    public const string CONSTRAINT_VALIDATOR_TEST_CASE = 'Symfony\Component\Validator\Test\ConstraintValidatorTestCase';
+
     public const string LOGGER_INTERFACE = 'Psr\Log\LoggerInterface';
 
     public const string JMS_SERIALIZER_INTERFACE = 'JMS\Serializer\SerializerInterface';
