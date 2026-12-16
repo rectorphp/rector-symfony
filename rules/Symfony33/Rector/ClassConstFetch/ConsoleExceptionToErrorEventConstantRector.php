@@ -40,8 +40,24 @@ final class ConsoleExceptionToErrorEventConstantRector extends AbstractRector im
         return new RuleDefinition(
             'Turns old event name with EXCEPTION to ERROR constant in Console in Symfony',
             [
-                new CodeSample('"console.exception"', 'ConsoleEvents::ERROR'),
-                new CodeSample('ConsoleEvents::EXCEPTION', 'ConsoleEvents::ERROR'),
+                new CodeSample(
+                    <<<'CODE_SAMPLE'
+$eventDispatcher->addListener('console.exception', $listener);
+CODE_SAMPLE
+                    ,
+                    <<<'CODE_SAMPLE'
+$eventDispatcher->addListener(\Symfony\Component\Console\ConsoleEvents::ERROR, $listener);
+CODE_SAMPLE
+                ),
+                new CodeSample(
+                    <<<'CODE_SAMPLE'
+$eventDispatcher->addListener(\Symfony\Component\Console\ConsoleEvents::EXCEPTION, $listener);
+CODE_SAMPLE
+                    ,
+                    <<<'CODE_SAMPLE'
+$eventDispatcher->addListener(\Symfony\Component\Console\ConsoleEvents::ERROR, $listener);
+CODE_SAMPLE
+                ),
             ]
         );
     }
