@@ -19,10 +19,9 @@ use Rector\PhpParser\NodeTransformer;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
-use Rector\Util\Reflection\PrivatesAccessor;
+use Rector\Symfony\Symfony42\ProcessCommandTokenizer;
 use Rector\VersionBonding\Contract\ComposerPackageConstraintInterface;
 use Rector\VersionBonding\ValueObject\ComposerPackageConstraint;
-use Symfony\Component\Console\Input\StringInput;
 
 /**
  * @changelog https://github.com/symfony/symfony/pull/27821/files
@@ -42,7 +41,8 @@ final class StringToArrayArgumentProcessRector extends AbstractRector implements
     ];
 
     public function __construct(
-        private readonly NodeTransformer $nodeTransformer
+        private readonly NodeTransformer $nodeTransformer,
+        private readonly ProcessCommandTokenizer $processCommandTokenizer
     ) {
     }
 
@@ -165,20 +165,11 @@ CODE_SAMPLE
                 $hasChanged = true;
             }
         } elseif ($firstArgumentExpr instanceof String_) {
-            $parts = $this->splitProcessCommandToItems($firstArgumentExpr->value);
+            $parts = $this->processCommandTokenizer->tokenize($firstArgumentExpr->value);
             $args[$argumentPosition]->value = $this->nodeFactory->createArray($parts);
             $hasChanged = true;
         }
 
         return $hasChanged;
-    }
-
-    /**
-     * @return string[]
-     */
-    private function splitProcessCommandToItems(string $process): array
-    {
-        $privatesAccessor = new PrivatesAccessor();
-        return $privatesAccessor->callPrivateMethod(new StringInput(''), 'tokenize', [$process]);
     }
 }
