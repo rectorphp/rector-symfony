@@ -72,6 +72,8 @@ final class SymfonyClass
 
     public const string PARAMETER_BAG = 'Symfony\Component\HttpFoundation\ParameterBag';
 
+    public const string RESPONSE_HEADER_BAG = 'Symfony\Component\HttpFoundation\ResponseHeaderBag';
+
     public const string SYMFONY_STYLE = 'Symfony\Component\Console\Style\SymfonyStyle';
 
     public const string LOGOUT_EVENT = 'Symfony\Component\Security\Http\Event\LogoutEvent';
