@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Rector\Symfony\Configs\Rector\Reflection;
 
-use PHPStan\Reflection\MethodReflection;
+use PHPStan\Reflection\ExtendedMethodReflection;
 use PHPStan\Reflection\ParametersAcceptorSelector;
 use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Type\Type;
@@ -34,7 +34,7 @@ final readonly class ConstructorReflectionTypesResolver
             null
         );
 
-        if (! $constructorReflection instanceof MethodReflection) {
+        if (! $constructorReflection instanceof ExtendedMethodReflection) {
             return null;
         }
 
@@ -44,7 +44,7 @@ final readonly class ConstructorReflectionTypesResolver
     /**
      * @return array<string, Type>
      */
-    private function resolveMethodReflectionParameterTypes(MethodReflection $methodReflection): array
+    private function resolveMethodReflectionParameterTypes(ExtendedMethodReflection $methodReflection): array
     {
         $extendedParametersAcceptor = ParametersAcceptorSelector::combineAcceptors($methodReflection->getVariants());
         $constructorTypes = [];
