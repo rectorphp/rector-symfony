@@ -145,8 +145,8 @@ CODE_SAMPLE
             return null;
         }
 
-        // needs at least 2 args
-        if (count($funcCall->getRawArgs()) < 2) {
+        // needs exactly 2 args, options like FILTER_NULL_ON_FAILURE change the result
+        if (count($funcCall->getRawArgs()) !== 2) {
             return null;
         }
 
