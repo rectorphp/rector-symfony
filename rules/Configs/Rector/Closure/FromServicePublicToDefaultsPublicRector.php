@@ -9,6 +9,7 @@ use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\Assign;
 use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Expr\MethodCall;
+use PhpParser\Node\Stmt;
 use PhpParser\Node\Stmt\Expression;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
@@ -147,15 +148,9 @@ CODE_SAMPLE
 
     private function hasServicesAssign(Closure $closure): bool
     {
-        foreach ($closure->stmts as $stmt) {
-            if ($stmt instanceof Expression && $stmt->expr instanceof Assign && $this->isName(
-                $stmt->expr->var,
-                'services'
-            )) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($closure->stmts, fn (Stmt $stmt): bool => $stmt instanceof Expression && $stmt->expr instanceof Assign && $this->isName(
+            $stmt->expr->var,
+            'services'
+        ));
     }
 }
