@@ -261,6 +261,7 @@ CODE_SAMPLE
 
         return $hasChanged ? $node : null;
     }
+
     /**
      * Only the "authorizationChecker" property is renamed and only calls in voteOnAttribute() are changed
      */
