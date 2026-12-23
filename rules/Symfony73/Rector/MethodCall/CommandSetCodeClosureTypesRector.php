@@ -20,6 +20,7 @@ use Rector\PhpParser\Node\BetterNodeFinder;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
+use Rector\TypeDeclaration\TypeInferer\SilentVoidResolver;
 use Rector\VersionBonding\Contract\ComposerPackageConstraintInterface;
 use Rector\VersionBonding\ValueObject\ComposerPackageConstraint;
 
@@ -41,6 +42,7 @@ final class CommandSetCodeClosureTypesRector extends AbstractRector implements C
 
     public function __construct(
         private readonly BetterNodeFinder $betterNodeFinder,
+        private readonly SilentVoidResolver $silentVoidResolver,
     ) {
     }
 
@@ -152,6 +154,11 @@ CODE_SAMPLE
             $closure->returnType = new Identifier('int');
 
             return true;
+        }
+
+        // end of closure can be reached, returning null
+        if ($this->silentVoidResolver->hasSilentVoid($closure)) {
+            return false;
         }
 
         foreach ($returns as $return) {
