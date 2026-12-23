@@ -6,6 +6,7 @@ namespace Rector\Symfony\Symfony30\Rector\ClassMethod;
 
 use PhpParser\Comment\Doc;
 use PhpParser\Node;
+use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Name\FullyQualified;
@@ -268,6 +269,12 @@ CODE_SAMPLE
             $existingUntypedRequestParam->type = new FullyQualified(SymfonyClass::REQUEST);
             $this->requestVariableAndParamName = $this->getName($existingUntypedRequestParam);
         } else {
+            // a required param cannot be added after a variadic or optional one
+            $lastParam = $classMethod->params[count($classMethod->params) - 1] ?? null;
+            if ($lastParam instanceof Param && ($lastParam->variadic || $lastParam->default instanceof Expr)) {
+                return null;
+            }
+
             $this->requestVariableAndParamName = $this->resolveUniqueName($classMethod, 'request');
 
             $fullyQualified = new FullyQualified(SymfonyClass::REQUEST);
