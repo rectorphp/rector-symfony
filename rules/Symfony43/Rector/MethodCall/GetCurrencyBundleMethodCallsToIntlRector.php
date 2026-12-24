@@ -47,7 +47,7 @@ final class GetCurrencyBundleMethodCallsToIntlRector extends AbstractRector impl
 
         $this->intlBundleClassesToNewClasses[] = new IntlBundleClassToNewClass(
             'Symfony\Component\Intl\ResourceBundle\RegionBundleInterface',
-            'Symfony\Component\Intl\Currencies',
+            'Symfony\Component\Intl\Countries',
             [
                 'getCountryNames' => 'getNames',
                 'getCountryName' => 'getName',
@@ -123,7 +123,7 @@ CODE_SAMPLE
                 }
 
                 $currenciesFullyQualified = new FullyQualified($intlBundleClassToNewClass->getNewClass());
-                return new StaticCall($currenciesFullyQualified, $newMethodName);
+                return new StaticCall($currenciesFullyQualified, $newMethodName, $node->args);
             }
         }
 

@@ -6,7 +6,8 @@ namespace Rector\Symfony\CodeQuality\Rector\BinaryOp;
 
 use PhpParser\Node;
 use PhpParser\Node\Expr;
-use PhpParser\Node\Expr\BinaryOp;
+use PhpParser\Node\Expr\BinaryOp\Equal;
+use PhpParser\Node\Expr\BinaryOp\Identical;
 use PhpParser\Node\Expr\ClassConstFetch;
 use PhpParser\Node\Expr\MethodCall;
 use PHPStan\Reflection\ReflectionProvider;
@@ -72,11 +73,11 @@ CODE_SAMPLE
      */
     public function getNodeTypes(): array
     {
-        return [BinaryOp::class];
+        return [Identical::class, Equal::class];
     }
 
     /**
-     * @param BinaryOp $node
+     * @param Identical|Equal $node
      */
     public function refactor(Node $node): ?Node
     {
