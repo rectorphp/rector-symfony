@@ -1,0 +1,7 @@
+{
+    "require": {
+        "friendsofsymfony/rest-bundle": "^3.2",
+        "jms/serializer": "^3.14",
+        "sensio/framework-extra-bundle": "^6.1"
+    }
+}

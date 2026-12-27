@@ -1653,6 +1653,11 @@ return RectorConfig::configure()
         new MethodCallRename('Symfony\Component\Notifier\Bridge\Slack\Slack', 'channel', 'recipient'),
     ], 'symfony/notifier', '>=5.1')
 
+    // symfony/doctrine-bridge 5.2
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        new AnnotationToAttribute('Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity'),
+    ], 'symfony/doctrine-bridge', '>=5.2')
+
     // symfony/mime 5.2
     ->withComposerBasedRule(RenameMethodRector::class, [
         # https://github.com/symfony/symfony/blob/5.x/UPGRADE-5.2.md#mime
@@ -1704,6 +1709,12 @@ return RectorConfig::configure()
             new ObjectType('Symfony\Component\Notifier\Recipient\SmsRecipientInterface')
         ),
     ], 'symfony/notifier', '>=5.2')
+
+    // symfony/routing 5.2
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        // @see https://symfony.com/blog/new-in-symfony-5-2-php-8-attributes
+        new AnnotationToAttribute('Symfony\Component\Routing\Annotation\Route'),
+    ], 'symfony/routing', '>=5.2')
 
     // symfony/security-core 5.2
     ->withComposerBasedRule(RenameMethodRector::class, [
@@ -1777,6 +1788,81 @@ return RectorConfig::configure()
             'firewallName'
         ),
     ], 'symfony/security-http', '>=5.2')
+
+    // symfony/serializer 5.2
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        new AnnotationToAttribute('Symfony\Component\Serializer\Annotation\DiscriminatorMap'),
+        new AnnotationToAttribute('Symfony\Component\Serializer\Annotation\Groups'),
+        new AnnotationToAttribute('Symfony\Component\Serializer\Annotation\Ignore'),
+        new AnnotationToAttribute('Symfony\Component\Serializer\Annotation\MaxDepth'),
+        new AnnotationToAttribute('Symfony\Component\Serializer\Annotation\SerializedName'),
+    ], 'symfony/serializer', '>=5.2')
+
+    // symfony/validator 5.2
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        // @see https://symfony.com/blog/new-in-symfony-5-2-constraints-as-php-attributes
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Bic'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Blank'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Callback'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\CardScheme'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Cascade'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Choice'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Count'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Country'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Currency'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Date'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\DateTime'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\DisableAutoMapping'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\DivisibleBy'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Email'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\EnableAutoMapping'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\EqualTo'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Expression'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\ExpressionLanguageSyntax'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\File'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\GreaterThan'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\GreaterThanOrEqual'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\GroupSequence'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\GroupSequenceProvider'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Hostname'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Iban'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\IdenticalTo'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Image'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Ip'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Isbn'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\IsFalse'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Isin'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\IsNull'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Issn'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\IsTrue'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Json'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Language'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Length'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\LessThan'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\LessThanOrEqual'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Locale'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Luhn'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Negative'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\NegativeOrZero'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\NotBlank'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\NotCompromisedPassword'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\NotEqualTo'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\NotIdenticalTo'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\NotNull'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Positive'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\PositiveOrZero'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Range'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Regex'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Time'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Timezone'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Traverse'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Type'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Ulid'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Unique'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Url'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Uuid'),
+        new AnnotationToAttribute('Symfony\Component\Validator\Constraints\Valid'),
+    ], 'symfony/validator', '>=5.2')
 
     // symfony/console 5.3
     ->withComposerBasedRule(RenameMethodRector::class, [
@@ -1876,6 +1962,11 @@ return RectorConfig::configure()
             new StringType(),
         ),
     ], 'symfony/security-mailer', '>=5.3')
+
+    // symfony/serializer 5.3
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        new AnnotationToAttribute('Symfony\Component\Serializer\Annotation\Context'),
+    ], 'symfony/serializer', '>=5.3')
 
     // symfony/cache 5.4
     ->withComposerBasedRule(RenameClassRector::class, [
@@ -2832,11 +2923,6 @@ return RectorConfig::configure()
         'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\WorkflowGuardListenerPass' => 'Symfony\Component\Workflow\DependencyInjection\WorkflowGuardListenerPass',
     ], 'symfony/workflow', '>=6.4')
 
-    // symfony/contracts 7.0
-    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
-        new AnnotationToAttribute('required', 'Symfony\Contracts\Service\Attribute\Required'),
-    ], 'symfony/contracts', '>=7.0')
-
     // symfony/dependency-injection 7.0
     ->withComposerBasedRule(RenameAttributeRector::class, [
         new RenameAttribute(
@@ -3212,4 +3298,95 @@ return RectorConfig::configure()
         'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\AddValidatorSecurityExpressionLanguageProviderPass' => 'Symfony\Component\Validator\DependencyInjection\AddValidatorSecurityExpressionLanguageProviderPass',
         'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\AssetsContextPass' => 'Symfony\Component\Asset\DependencyInjection\AssetsContextPass',
         'Symfony\Bundle\FrameworkBundle\DependencyInjection\Compiler\JsonPathPass' => 'Symfony\Component\JsonPath\DependencyInjection\JsonPathPass',
-    ], 'symfony/framework-bundle', '>=8.2');
+    ], 'symfony/framework-bundle', '>=8.2')
+
+    // symfony/contracts 2.2, the contracts are versioned on their own
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        // @see https://symfony.com/blog/new-in-symfony-5-2-php-8-attributes
+        new AnnotationToAttribute('required', 'Symfony\Contracts\Service\Attribute\Required'),
+    ], 'symfony/contracts', '>=2.2')
+
+    // symfony/service-contracts 2.2
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        // @see https://symfony.com/blog/new-in-symfony-5-2-php-8-attributes
+        new AnnotationToAttribute('required', 'Symfony\Contracts\Service\Attribute\Required'),
+    ], 'symfony/service-contracts', '>=2.2')
+
+    // friendsofsymfony/rest-bundle 3.1
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        // @see https://github.com/FriendsOfSymfony/FOSRestBundle/pull/2325
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Copy'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Delete'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Get'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Head'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Link'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Lock'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Mkcol'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Move'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Options'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Patch'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Post'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\PropFind'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\PropPatch'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Put'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Route'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Unlink'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\Unlock'),
+    ], 'friendsofsymfony/rest-bundle', '>=3.1')
+
+    // friendsofsymfony/rest-bundle 3.2
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        // @see https://github.com/FriendsOfSymfony/FOSRestBundle/pull/2326
+        // @see https://github.com/FriendsOfSymfony/FOSRestBundle/pull/2327
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\View'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\FileParam'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\QueryParam'),
+        new AnnotationToAttribute('FOS\RestBundle\Controller\Annotations\RequestParam'),
+    ], 'friendsofsymfony/rest-bundle', '>=3.2')
+
+    // jms/serializer 3.14
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        // @see https://github.com/schmittjoh/serializer/pull/1320
+        // @see https://github.com/schmittjoh/serializer/pull/1332
+        // @see https://github.com/schmittjoh/serializer/pull/1337
+        new AnnotationToAttribute('JMS\Serializer\Annotation\AccessorOrder'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\Discriminator'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\Exclude'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\ExclusionPolicy'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\Expose'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\Groups'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\Inline'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\MaxDepth'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\PostDeserialize'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\PostSerialize'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\PreSerialize'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\ReadOnly'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\ReadOnlyProperty'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\SerializedName'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\Since'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\SkipWhenEmpty'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\Type'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\Until'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\VirtualProperty'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlAttributeMap'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlAttribute'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlDiscriminator'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlElement'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlKeyValuePairs'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlList'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlMap'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlNamespace'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlRoot'),
+        new AnnotationToAttribute('JMS\Serializer\Annotation\XmlValue'),
+    ], 'jms/serializer', '>=3.14')
+
+    // sensio/framework-extra-bundle 6.1
+    ->withComposerBasedRule(AnnotationToAttributeRector::class, [
+        // @see https://github.com/sensiolabs/SensioFrameworkExtraBundle/pull/707
+        new AnnotationToAttribute('Sensio\Bundle\FrameworkExtraBundle\Configuration\Cache'),
+        new AnnotationToAttribute('Sensio\Bundle\FrameworkExtraBundle\Configuration\Entity'),
+        new AnnotationToAttribute('Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted'),
+        new AnnotationToAttribute('Sensio\Bundle\FrameworkExtraBundle\Configuration\ParamConverter'),
+        new AnnotationToAttribute('Sensio\Bundle\FrameworkExtraBundle\Configuration\Security'),
+        new AnnotationToAttribute('Sensio\Bundle\FrameworkExtraBundle\Configuration\Template'),
+    ], 'sensio/framework-extra-bundle', '>=6.1');
