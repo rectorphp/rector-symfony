@@ -9,6 +9,7 @@ use PhpParser\Node\Arg;
 use PhpParser\Node\Attribute;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Scalar\String_;
+use PHPStan\Reflection\ReflectionProvider;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
@@ -21,6 +22,11 @@ use Rector\VersionBonding\ValueObject\ComposerPackageConstraint;
 final class IpVersionToConstantRector extends AbstractRector implements ComposerPackageConstraintInterface
 {
     private const string IP_CLASS = 'Symfony\\Component\\Validator\\Constraints\\Ip';
+
+    public function __construct(
+        private readonly ReflectionProvider $reflectionProvider,
+    ) {
+    }
 
     public function provideComposerPackageConstraint(): ComposerPackageConstraint
     {
@@ -78,13 +84,7 @@ CODE_SAMPLE
                 return null;
             }
 
-            $constantName = match ($arg->value->value) {
-                'all' => 'ALL',
-                '4' => 'V4',
-                '6' => 'V6',
-                default => null,
-            };
-
+            $constantName = $this->resolveConstantNamesByValue()[$arg->value->value] ?? null;
             if ($constantName === null) {
                 return null;
             }
@@ -95,5 +95,31 @@ CODE_SAMPLE
         }
 
         return null;
+    }
+
+    /**
+     * The versions of the installed Ip class, e.g. '4_no_priv' => 'V4_NO_PRIV'
+     *
+     * @return array<string, string>
+     */
+    private function resolveConstantNamesByValue(): array
+    {
+        if (! $this->reflectionProvider->hasClass(self::IP_CLASS)) {
+            return [];
+        }
+
+        $classReflection = $this->reflectionProvider->getClass(self::IP_CLASS);
+
+        $constantNamesByValue = [];
+        foreach ($classReflection->getNativeReflection()->getConstants() as $constantName => $constantValue) {
+            // error codes are not versions
+            if (! is_string($constantValue) || str_ends_with($constantName, '_ERROR')) {
+                continue;
+            }
+
+            $constantNamesByValue[$constantValue] = $constantName;
+        }
+
+        return $constantNamesByValue;
     }
 }
