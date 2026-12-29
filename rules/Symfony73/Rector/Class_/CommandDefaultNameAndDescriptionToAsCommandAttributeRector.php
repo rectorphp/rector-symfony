@@ -15,6 +15,7 @@ use PhpParser\Node\Stmt\Class_;
 use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\Node\Stmt\Return_;
 use PHPStan\Type\ObjectType;
+use Rector\Php80\NodeAnalyzer\PhpAttributeAnalyzer;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
@@ -30,6 +31,11 @@ use Rector\VersionBonding\ValueObject\ComposerPackageConstraint;
  */
 final class CommandDefaultNameAndDescriptionToAsCommandAttributeRector extends AbstractRector implements ComposerPackageConstraintInterface
 {
+    public function __construct(
+        private readonly PhpAttributeAnalyzer $phpAttributeAnalyzer
+    ) {
+    }
+
     public function provideComposerPackageConstraint(): ComposerPackageConstraint
     {
         return new ComposerPackageConstraint('symfony/console', '>=7.3');
@@ -90,6 +96,11 @@ CODE_SAMPLE
     public function refactor(Node $node): ?Class_
     {
         if (! $this->isObjectType($node, new ObjectType(SymfonyClass::COMMAND))) {
+            return null;
+        }
+
+        // the attribute is not repeatable
+        if ($this->phpAttributeAnalyzer->hasPhpAttribute($node, SymfonyAttribute::AS_COMMAND)) {
             return null;
         }
 

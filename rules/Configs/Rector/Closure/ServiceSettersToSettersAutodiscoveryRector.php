@@ -104,6 +104,9 @@ CODE_SAMPLE
         }
 
         $classNamesAndFilesPaths = $this->createClassNamesAndFilePaths($bareServicesSetMethodCallExpressions);
+        if ($classNamesAndFilesPaths === null) {
+            return null;
+        }
 
         $classNames = array_map(
             static fn (ClassNameAndFilePath $classNameAndFilePath): string => $classNameAndFilePath->getClassName(),
@@ -179,9 +182,9 @@ CODE_SAMPLE
 
     /**
      * @param array<Expression<MethodCall>> $methodsCallExpressions
-     * @return ClassNameAndFilePath[]
+     * @return ClassNameAndFilePath[]|null
      */
-    private function createClassNamesAndFilePaths(array $methodsCallExpressions): array
+    private function createClassNamesAndFilePaths(array $methodsCallExpressions): ?array
     {
         $classNamesAndFilesPaths = [];
 
@@ -196,16 +199,26 @@ CODE_SAMPLE
                 throw new ShouldNotHappenException();
             }
 
-            $classReflection = $this->reflectionProvider->getClass($serviceClassReference);
+            // every removed set() must be covered by load(), so all classes must be known local ones
+            if (! $this->reflectionProvider->hasClass($serviceClassReference)) {
+                return null;
+            }
 
-            // we only work with known local classes
+            $classReflection = $this->reflectionProvider->getClass($serviceClassReference);
             if ($classReflection->isInternal()) {
-                continue;
+                return null;
             }
 
             $filename = $classReflection->getFileName();
             if (! is_string($filename)) {
-                continue;
+                return null;
+            }
+
+            // load() covers only the directory of the first class
+            if ($classNamesAndFilesPaths !== [] && dirname(
+                $classNamesAndFilesPaths[0]->getFilePath()
+            ) !== dirname($filename)) {
+                return null;
             }
 
             $classNamesAndFilesPaths[] = new ClassNameAndFilePath($classReflection->getName(), $filename);

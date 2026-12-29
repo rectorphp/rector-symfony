@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Rector\Symfony\NodeAnalyzer\ValidatorAssert;
 
 use PHPStan\Reflection\ReflectionProvider;
-use Symfony\Component\Validator\Constraint;
+use Rector\Symfony\Enum\SymfonyClass;
 
 /**
  * A constraint that adds no constructor of its own inherits the one from Symfony\Component\Validator\Constraint,
@@ -33,6 +33,6 @@ final readonly class ConstraintConstructorAnalyzer
         $extendedMethodReflection = $classReflection->getConstructor();
 
         return $extendedMethodReflection->getDeclaringClass()
-            ->getName() !== Constraint::class;
+            ->getName() !== SymfonyClass::VALIDATOR_CONSTRAINT;
     }
 }

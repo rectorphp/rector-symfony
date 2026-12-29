@@ -107,6 +107,11 @@ CODE_SAMPLE
                 continue;
             }
 
+            // default value may not match the type
+            if ($param->default instanceof Node) {
+                continue;
+            }
+
             $param->type = $this->staticTypeMapper->mapPHPStanTypeToPhpParserNode($paramType, TypeKind::PARAM);
 
             $hasChanged = true;
