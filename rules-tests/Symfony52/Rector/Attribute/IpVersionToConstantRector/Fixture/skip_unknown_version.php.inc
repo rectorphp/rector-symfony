@@ -4,7 +4,8 @@ namespace Rector\Symfony\Tests\Symfony52\Rector\Attribute\IpVersionToConstantRec
 
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Assert\Ip(version: '5')]
 final class SkipUnknownVersion
 {
+    #[Assert\Ip(version: '5')]
+    public $ip;
 }

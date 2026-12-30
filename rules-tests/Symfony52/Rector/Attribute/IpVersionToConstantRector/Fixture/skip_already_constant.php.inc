@@ -4,7 +4,8 @@ namespace Rector\Symfony\Tests\Symfony52\Rector\Attribute\IpVersionToConstantRec
 
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Assert\Ip(version: Assert\Ip::ALL)]
 final class AlreadyConstant
 {
+    #[Assert\Ip(version: Assert\Ip::ALL)]
+    public $ip;
 }

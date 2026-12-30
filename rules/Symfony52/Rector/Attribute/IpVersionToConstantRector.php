@@ -40,18 +40,20 @@ final class IpVersionToConstantRector extends AbstractRector implements Composer
                 <<<'CODE_SAMPLE'
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Assert\Ip(version: 'all')]
 final class SomeClass
 {
+    #[Assert\Ip(version: 'all')]
+    public $ip;
 }
 CODE_SAMPLE
                 ,
                 <<<'CODE_SAMPLE'
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Assert\Ip(version: Assert\Ip::ALL)]
 final class SomeClass
 {
+    #[Assert\Ip(version: Assert\Ip::ALL)]
+    public $ip;
 }
 CODE_SAMPLE
             ),
@@ -98,7 +100,7 @@ CODE_SAMPLE
     }
 
     /**
-     * The versions of the installed Ip class, e.g. '4_no_priv' => 'V4_NO_PRIV'
+     * The versions of the installed Ip class, e.g. '4_public' => 'V4_ONLY_PUBLIC'
      *
      * @return array<string, string>
      */
@@ -117,7 +119,8 @@ CODE_SAMPLE
                 continue;
             }
 
-            $constantNamesByValue[$constantValue] = $constantName;
+            // keep the first name, as later ones are BC aliases, e.g. V4_NO_PRIV of V4_NO_PRIVATE
+            $constantNamesByValue[$constantValue] ??= $constantName;
         }
 
         return $constantNamesByValue;
