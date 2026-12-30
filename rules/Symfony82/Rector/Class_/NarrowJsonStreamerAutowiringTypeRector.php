@@ -193,11 +193,6 @@ CODE_SAMPLE
             return true;
         }
 
-        // a child class could override the method with the old param type, that would be a fatal error
-        if (! $class->isFinal() && ! $classMethod->isFinal()) {
-            return false;
-        }
-
         return $this->isControllerAction($class, $classMethod);
     }
 
