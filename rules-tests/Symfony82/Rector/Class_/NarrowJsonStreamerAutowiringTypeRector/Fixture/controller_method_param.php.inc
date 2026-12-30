@@ -2,11 +2,12 @@
 
 namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\NarrowJsonStreamerAutowiringTypeRector\Fixture;
 
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\JsonStreamer\JsonStreamReader;
 use Symfony\Component\JsonStreamer\JsonStreamWriter;
 use Symfony\Component\TypeInfo\Type;
 
-final class ControllerMethodParam
+final class ControllerMethodParam extends AbstractController
 {
     public function roundTrip(
         array $data,
@@ -25,11 +26,12 @@ final class ControllerMethodParam
 
 namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\NarrowJsonStreamerAutowiringTypeRector\Fixture;
 
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\JsonStreamer\JsonStreamReader;
 use Symfony\Component\JsonStreamer\JsonStreamWriter;
 use Symfony\Component\TypeInfo\Type;
 
-final class ControllerMethodParam
+final class ControllerMethodParam extends AbstractController
 {
     public function roundTrip(
         array $data,

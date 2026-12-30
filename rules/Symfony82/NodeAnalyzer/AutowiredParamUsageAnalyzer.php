@@ -15,7 +15,7 @@ use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\NodeFinder;
 
 /**
- * Checks a constructor param, or its promoted property, is only used to call the given methods
+ * Checks a method param, or its promoted property, is only used to call the given methods
  *
  * @see \Rector\Symfony\Tests\Symfony82\NodeAnalyzer\AutowiredParamUsageAnalyzerTest
  */
@@ -26,7 +26,7 @@ final class AutowiredParamUsageAnalyzer
      */
     public function isOnlyCalledWith(
         Class_ $class,
-        ClassMethod $constructClassMethod,
+        ClassMethod $classMethod,
         Param $param,
         array $allowedMethodNames
     ): bool {
@@ -43,7 +43,7 @@ final class AutowiredParamUsageAnalyzer
         $nodeFinder = new NodeFinder();
 
         $usages = $nodeFinder->find(
-            (array) $constructClassMethod->stmts,
+            (array) $classMethod->stmts,
             static fn (Node $node): bool => $node instanceof Variable && $node->name === $paramName
         );
 
