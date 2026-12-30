@@ -8,12 +8,11 @@ use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Stmt\Class_;
-use PhpParser\Node\Stmt\ClassMethod;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
+use Rector\Symfony\Symfony82\NodeAnalyzer\AutowiredMethodAnalyzer;
 use Rector\Symfony\Symfony82\NodeAnalyzer\AutowiredParamUsageAnalyzer;
-use Rector\ValueObject\MethodName;
 use Rector\VersionBonding\Contract\ComposerPackageConstraintInterface;
 use Rector\VersionBonding\ValueObject\ComposerPackageConstraint;
 
@@ -38,6 +37,7 @@ final class NarrowJsonStreamerAutowiringTypeRector extends AbstractRector implem
     ];
 
     public function __construct(
+        private readonly AutowiredMethodAnalyzer $autowiredMethodAnalyzer,
         private readonly AutowiredParamUsageAnalyzer $autowiredParamUsageAnalyzer
     ) {
     }
@@ -89,6 +89,37 @@ final class SomeService
 }
 CODE_SAMPLE
                 ),
+                new CodeSample(
+                    <<<'CODE_SAMPLE'
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\JsonStreamer\JsonStreamWriter;
+use Symfony\Component\TypeInfo\Type;
+
+final class SomeController extends AbstractController
+{
+    public function index(JsonStreamWriter $jsonStreamWriter): Response
+    {
+        return new Response((string) $jsonStreamWriter->write([], Type::array()));
+    }
+}
+CODE_SAMPLE
+                    ,
+                    <<<'CODE_SAMPLE'
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\JsonStreamer\StreamWriterInterface;
+use Symfony\Component\TypeInfo\Type;
+
+final class SomeController extends AbstractController
+{
+    public function index(StreamWriterInterface $jsonStreamWriter): Response
+    {
+        return new Response((string) $jsonStreamWriter->write([], Type::array()));
+    }
+}
+CODE_SAMPLE
+                ),
             ]
         );
     }
@@ -106,26 +137,28 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Class_
     {
-        $constructClassMethod = $node->getMethod(MethodName::CONSTRUCT);
-        if (! $constructClassMethod instanceof ClassMethod) {
-            return null;
-        }
-
         $hasChanged = false;
 
-        foreach ($constructClassMethod->params as $param) {
-            if (! $param->type instanceof Name) {
+        foreach ($node->getMethods() as $classMethod) {
+            if (! $this->autowiredMethodAnalyzer->isAutowired($node, $classMethod)) {
                 continue;
             }
 
-            foreach (self::NEW_TYPE_AND_METHOD_BY_DEPRECATED_TYPE as $deprecatedType => [$newType, $methodName]) {
-                if (! $this->isName($param->type, $deprecatedType)) {
+            foreach ($classMethod->params as $param) {
+                if (! $param->type instanceof Name) {
                     continue;
                 }
 
+                $newTypeAndMethod = self::NEW_TYPE_AND_METHOD_BY_DEPRECATED_TYPE[$this->getName($param->type)] ?? null;
+                if ($newTypeAndMethod === null) {
+                    continue;
+                }
+
+                [$newType, $methodName] = $newTypeAndMethod;
+
                 if (! $this->autowiredParamUsageAnalyzer->isOnlyCalledWith(
                     $node,
-                    $constructClassMethod,
+                    $classMethod,
                     $param,
                     [$methodName]
                 )) {
