@@ -8,12 +8,10 @@ use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Stmt\Class_;
-use PhpParser\Node\Stmt\ClassMethod;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
 use Rector\Symfony\Symfony82\NodeAnalyzer\AutowiredParamUsageAnalyzer;
-use Rector\ValueObject\MethodName;
 use Rector\VersionBonding\Contract\ComposerPackageConstraintInterface;
 use Rector\VersionBonding\ValueObject\ComposerPackageConstraint;
 
@@ -106,34 +104,36 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Class_
     {
-        $constructClassMethod = $node->getMethod(MethodName::CONSTRUCT);
-        if (! $constructClassMethod instanceof ClassMethod) {
-            return null;
-        }
-
         $hasChanged = false;
 
-        foreach ($constructClassMethod->params as $param) {
-            if (! $param->type instanceof Name) {
+        foreach ($node->getMethods() as $classMethod) {
+            if ($classMethod->stmts === null) {
                 continue;
             }
 
-            foreach (self::NEW_TYPE_AND_METHOD_BY_DEPRECATED_TYPE as $deprecatedType => [$newType, $methodName]) {
-                if (! $this->isName($param->type, $deprecatedType)) {
+            foreach ($classMethod->params as $param) {
+                if (! $param->type instanceof Name) {
                     continue;
                 }
 
-                if (! $this->autowiredParamUsageAnalyzer->isOnlyCalledWith(
-                    $node,
-                    $constructClassMethod,
-                    $param,
-                    [$methodName]
-                )) {
-                    continue;
-                }
+                foreach (self::NEW_TYPE_AND_METHOD_BY_DEPRECATED_TYPE as $deprecatedType => [$newType, $methodName]) {
+                    if (! $this->isName($param->type, $deprecatedType)) {
+                        continue;
+                    }
 
-                $param->type = new FullyQualified($newType);
-                $hasChanged = true;
+                    if (! $this->autowiredParamUsageAnalyzer->isOnlyCalledWith(
+                        $node,
+                        $classMethod,
+                        $param,
+                        [$methodName]
+                    )) {
+                        break;
+                    }
+
+                    $param->type = new FullyQualified($newType);
+                    $hasChanged = true;
+                    break;
+                }
             }
         }
 

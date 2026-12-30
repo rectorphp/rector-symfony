@@ -1,0 +1,45 @@
+<?php
+
+namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\NarrowJsonStreamerAutowiringTypeRector\Fixture;
+
+use Symfony\Component\JsonStreamer\JsonStreamReader;
+use Symfony\Component\JsonStreamer\JsonStreamWriter;
+use Symfony\Component\TypeInfo\Type;
+
+final class ControllerMethodParam
+{
+    public function roundTrip(
+        array $data,
+        JsonStreamWriter $jsonStreamWriter,
+        JsonStreamReader $jsonStreamReader,
+    ): mixed {
+        $json = (string) $jsonStreamWriter->write($data, Type::array());
+
+        return $jsonStreamReader->read($json, Type::array());
+    }
+}
+
+?>
+-----
+<?php
+
+namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\NarrowJsonStreamerAutowiringTypeRector\Fixture;
+
+use Symfony\Component\JsonStreamer\JsonStreamReader;
+use Symfony\Component\JsonStreamer\JsonStreamWriter;
+use Symfony\Component\TypeInfo\Type;
+
+final class ControllerMethodParam
+{
+    public function roundTrip(
+        array $data,
+        \Symfony\Component\JsonStreamer\StreamWriterInterface $jsonStreamWriter,
+        \Symfony\Component\JsonStreamer\StreamReaderInterface $jsonStreamReader,
+    ): mixed {
+        $json = (string) $jsonStreamWriter->write($data, Type::array());
+
+        return $jsonStreamReader->read($json, Type::array());
+    }
+}
+
+?>
