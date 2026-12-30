@@ -20,7 +20,12 @@ final readonly class ServiceNameToTypeUniqueProvider
 
         $servicesNamesByType = [];
         foreach ($serviceMap->getServices() as $serviceDefinition) {
-            $servicesNamesByType[$serviceDefinition->getClass()][] = $serviceDefinition->getId();
+            $serviceClass = $serviceDefinition->getClass();
+            if ($serviceClass === null) {
+                continue;
+            }
+
+            $servicesNamesByType[$serviceClass][] = $serviceDefinition->getId();
         }
 
         $uniqueServiceNameToType = [];
