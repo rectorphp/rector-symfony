@@ -152,7 +152,7 @@ CODE_SAMPLE
         }
 
         $className = $this->getName($node);
-        if (! isset($listenerClassesToEventsToMethods[$className])) {
+        if ($className === null || ! isset($listenerClassesToEventsToMethods[$className])) {
             return null;
         }
 
