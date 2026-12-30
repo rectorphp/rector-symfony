@@ -8,6 +8,8 @@ final class SymfonyAttribute
 {
     public const string AUTOWIRE = 'Symfony\Component\DependencyInjection\Attribute\Autowire';
 
+    public const string AS_CONTROLLER = 'Symfony\Component\HttpKernel\Attribute\AsController';
+
     public const string AS_COMMAND = 'Symfony\Component\Console\Attribute\AsCommand';
 
     public const string COMMAND_OPTION = 'Symfony\Component\Console\Attribute\Option';
