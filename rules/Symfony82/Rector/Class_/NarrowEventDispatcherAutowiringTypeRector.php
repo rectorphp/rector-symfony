@@ -8,12 +8,11 @@ use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\Node\Name\FullyQualified;
 use PhpParser\Node\Stmt\Class_;
-use PhpParser\Node\Stmt\ClassMethod;
 use Rector\Rector\AbstractRector;
 use Rector\RuleDoc\CodeSample\CodeSample;
 use Rector\RuleDoc\RuleDefinition;
+use Rector\Symfony\Symfony82\NodeAnalyzer\AutowiredMethodAnalyzer;
 use Rector\Symfony\Symfony82\NodeAnalyzer\AutowiredParamUsageAnalyzer;
-use Rector\ValueObject\MethodName;
 use Rector\VersionBonding\Contract\ComposerPackageConstraintInterface;
 use Rector\VersionBonding\ValueObject\ComposerPackageConstraint;
 
@@ -28,6 +27,7 @@ final class NarrowEventDispatcherAutowiringTypeRector extends AbstractRector imp
     private const string NEW_TYPE = 'Symfony\Contracts\EventDispatcher\EventDispatcherInterface';
 
     public function __construct(
+        private readonly AutowiredMethodAnalyzer $autowiredMethodAnalyzer,
         private readonly AutowiredParamUsageAnalyzer $autowiredParamUsageAnalyzer
     ) {
     }
@@ -77,6 +77,39 @@ final class SomeService
 }
 CODE_SAMPLE
                 ),
+                new CodeSample(
+                    <<<'CODE_SAMPLE'
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\HttpFoundation\Response;
+
+final class SomeController extends AbstractController
+{
+    public function index(EventDispatcherInterface $eventDispatcher): Response
+    {
+        $eventDispatcher->dispatch(new SomeEvent());
+
+        return new Response();
+    }
+}
+CODE_SAMPLE
+                    ,
+                    <<<'CODE_SAMPLE'
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+
+final class SomeController extends AbstractController
+{
+    public function index(EventDispatcherInterface $eventDispatcher): Response
+    {
+        $eventDispatcher->dispatch(new SomeEvent());
+
+        return new Response();
+    }
+}
+CODE_SAMPLE
+                ),
             ]
         );
     }
@@ -94,29 +127,30 @@ CODE_SAMPLE
      */
     public function refactor(Node $node): ?Class_
     {
-        $constructClassMethod = $node->getMethod(MethodName::CONSTRUCT);
-        if (! $constructClassMethod instanceof ClassMethod) {
-            return null;
-        }
-
         $hasChanged = false;
 
-        foreach ($constructClassMethod->params as $param) {
-            if (! $param->type instanceof Name || ! $this->isName($param->type, self::DEPRECATED_TYPE)) {
+        foreach ($node->getMethods() as $classMethod) {
+            if (! $this->autowiredMethodAnalyzer->isAutowired($node, $classMethod)) {
                 continue;
             }
 
-            if (! $this->autowiredParamUsageAnalyzer->isOnlyCalledWith(
-                $node,
-                $constructClassMethod,
-                $param,
-                ['dispatch']
-            )) {
-                continue;
-            }
+            foreach ($classMethod->params as $param) {
+                if (! $param->type instanceof Name || ! $this->isName($param->type, self::DEPRECATED_TYPE)) {
+                    continue;
+                }
 
-            $param->type = new FullyQualified(self::NEW_TYPE);
-            $hasChanged = true;
+                if (! $this->autowiredParamUsageAnalyzer->isOnlyCalledWith(
+                    $node,
+                    $classMethod,
+                    $param,
+                    ['dispatch']
+                )) {
+                    continue;
+                }
+
+                $param->type = new FullyQualified(self::NEW_TYPE);
+                $hasChanged = true;
+            }
         }
 
         if (! $hasChanged) {
