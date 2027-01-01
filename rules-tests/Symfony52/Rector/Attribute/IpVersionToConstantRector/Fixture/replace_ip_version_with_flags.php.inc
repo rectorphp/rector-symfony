@@ -20,13 +20,14 @@ final class IpVersionWithFlags
 namespace Rector\Symfony\Tests\Symfony52\Rector\Attribute\IpVersionToConstantRector\Fixture;
 
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints\Ip;
 
 final class IpVersionWithFlags
 {
-    #[Assert\Ip(version: \Symfony\Component\Validator\Constraints\Ip::V4_ONLY_PUBLIC)]
+    #[Assert\Ip(version: Ip::V4_ONLY_PUBLIC)]
     public $publicV4Only;
 
-    #[Assert\Ip(version: \Symfony\Component\Validator\Constraints\Ip::ALL_ONLY_PUBLIC)]
+    #[Assert\Ip(version: Ip::ALL_ONLY_PUBLIC)]
     public $publicOnly;
 }
 

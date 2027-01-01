@@ -19,8 +19,9 @@ final class ManualSmsNotificationHandler
 namespace Rector\Symfony\Tests\Symfony62\Rector\Class_\MessageHandlerInterfaceToAttributeRector\Fixture;
 
 use Rector\Symfony\Tests\Symfony62\Rector\Class_\MessageHandlerInterfaceToAttributeRector\Source\SmsNotification;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
-#[\Symfony\Component\Messenger\Attribute\AsMessageHandler(priority: 10, fromTransport: 'async')]
+#[AsMessageHandler(priority: 10, fromTransport: 'async')]
 final class ManualSmsNotificationHandler
 {
     public function __invoke(SmsNotification $message)

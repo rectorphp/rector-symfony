@@ -29,14 +29,16 @@ namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\NarrowJsonStreamerAutowir
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\JsonStreamer\JsonStreamReader;
 use Symfony\Component\JsonStreamer\JsonStreamWriter;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\JsonStreamer\StreamWriterInterface;
 use Symfony\Component\TypeInfo\Type;
 
 final class ControllerMethodParam extends AbstractController
 {
     public function roundTrip(
         array $data,
-        \Symfony\Component\JsonStreamer\StreamWriterInterface $jsonStreamWriter,
-        \Symfony\Component\JsonStreamer\StreamReaderInterface $jsonStreamReader,
+        StreamWriterInterface $jsonStreamWriter,
+        StreamReaderInterface $jsonStreamReader,
     ): mixed {
         $json = (string) $jsonStreamWriter->write($data, Type::array());
 

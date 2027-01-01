@@ -21,11 +21,12 @@ final class UuidRequirement
 namespace Rector\Symfony\Tests\Symfony61\Rector\Attribute\RouteRequirementStringToConstantRector\Fixture;
 
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 
 final class UuidRequirement
 {
     #[Route('/detail/{id}', requirements: [
-        'id' => \Symfony\Component\Routing\Requirement\Requirement::UUID_V4,
+        'id' => Requirement::UUID_V4,
     ])]
     public function detail()
     {

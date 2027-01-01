@@ -33,17 +33,18 @@ namespace Rector\Symfony\Tests\DependencyInjection\Rector\Class_\GetBySymfonyStr
 
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class PreferRequiredSetter extends Controller
 {
     private EventDispatcherInterface $eventDispatcher;
-    private \Symfony\Component\Validator\Validator\ValidatorInterface $validator;
+    private ValidatorInterface $validator;
 
     /**
      * @required
      */
     public function autowire(
-        EventDispatcherInterface $eventDispatcher, \Symfony\Component\Validator\Validator\ValidatorInterface $validator
+        EventDispatcherInterface $eventDispatcher, ValidatorInterface $validator
     ) {
         $this->eventDispatcher = $eventDispatcher;
         $this->validator = $validator;

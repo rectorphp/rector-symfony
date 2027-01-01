@@ -33,24 +33,25 @@ final class ResponseController extends AbstractController
 namespace Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\ResponseReturnTypeControllerActionRector\Fixture;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 final class ResponseController extends AbstractController
 {
     #[Route]
-    public function renderAction(): \Symfony\Component\HttpFoundation\Response
+    public function renderAction(): Response
     {
         return $this->render('some_template');
     }
 
     #[Route]
-    public function forwardAction(): \Symfony\Component\HttpFoundation\Response
+    public function forwardAction(): Response
     {
         return $this->forward('some_controller');
     }
 
     #[Route]
-    public function renderFormAction(): \Symfony\Component\HttpFoundation\Response
+    public function renderFormAction(): Response
     {
         return $this->renderForm('some_view');
     }

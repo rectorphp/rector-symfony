@@ -22,11 +22,12 @@ namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\NarrowJsonStreamerAutowir
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\JsonStreamer\JsonStreamWriter;
+use Symfony\Component\JsonStreamer\StreamWriterInterface;
 use Symfony\Component\TypeInfo\Type;
 
 class NonFinalClass extends AbstractController
 {
-    public function run(array $data, \Symfony\Component\JsonStreamer\StreamWriterInterface $jsonStreamWriter): string
+    public function run(array $data, StreamWriterInterface $jsonStreamWriter): string
     {
         return (string) $jsonStreamWriter->write($data, Type::array());
     }

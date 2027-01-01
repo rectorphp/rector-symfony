@@ -20,9 +20,10 @@ final class ClassValidationWithArray
 namespace Rector\Symfony\Tests\CodeQuality\Rector\Class_\LoadValidatorMetadataToAttributeRector\Fixture;
 
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints\Callback;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
 
-#[\Symfony\Component\Validator\Constraints\Callback(['validateCity'])]
+#[Callback(['validateCity'])]
 final class ClassValidationWithArray
 {
 }

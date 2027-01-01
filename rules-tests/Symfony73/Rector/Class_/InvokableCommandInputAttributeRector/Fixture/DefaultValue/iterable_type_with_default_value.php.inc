@@ -29,6 +29,7 @@ class IterableTypeWithDefaultValue extends Command
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\InvokableCommandInputAttributeRector\Fixture\DefaultValue;
 
+use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -41,7 +42,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 class IterableTypeWithDefaultValue
 {
     public function __invoke(
-        #[\Symfony\Component\Console\Attribute\Argument(name: 'iterable')]
+        #[Argument(name: 'iterable')]
         array $iterable = ['many values']
     ): int
     {

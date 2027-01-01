@@ -37,17 +37,19 @@ final class GetFiltersAndTests extends AbstractExtension
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\GetFiltersAndFunctionsToAsTwigAttributeRector\Fixture;
 
+use Twig\Attribute\AsTwigFilter;
+use Twig\Attribute\AsTwigTest;
 use Twig\Extension\AbstractExtension;
 
 final class GetFiltersAndTests
 {
-    #[\Twig\Attribute\AsTwigFilter(name: 'some_filter')]
+    #[AsTwigFilter(name: 'some_filter')]
     public function someFilter($value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigTest(name: 'some_test')]
+    #[AsTwigTest(name: 'some_test')]
     public function someTest($value)
     {
         return $value;

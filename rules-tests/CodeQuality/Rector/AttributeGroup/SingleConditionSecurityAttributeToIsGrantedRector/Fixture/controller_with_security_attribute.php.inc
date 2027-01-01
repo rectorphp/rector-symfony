@@ -18,11 +18,12 @@ final class ControllerWithSecurityAttribute
 
 namespace Rector\Symfony\Tests\CodeQuality\Rector\AttributeGroup\SingleConditionSecurityAttributeToIsGrantedRector\Fixture;
 
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Security;
 
 final class ControllerWithSecurityAttribute
 {
-    #[\Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted('SOME_USER')]
+    #[IsGranted('SOME_USER')]
     public function index()
     {
     }

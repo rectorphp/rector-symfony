@@ -19,12 +19,13 @@ final class RedirectInController extends Controller
 namespace Rector\Symfony\Tests\CodeQuality\Rector\BinaryOp\ResponseStatusCodeRector\Fixture;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Component\HttpFoundation\Response;
 
 final class RedirectInController extends Controller
 {
     public function index()
     {
-        $this->redirect('some_url', \Symfony\Component\HttpFoundation\Response::HTTP_NOT_FOUND);
+        $this->redirect('some_url', Response::HTTP_NOT_FOUND);
     }
 }
 

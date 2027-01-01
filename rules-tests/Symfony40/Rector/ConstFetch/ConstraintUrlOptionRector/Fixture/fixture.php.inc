@@ -19,7 +19,7 @@ use Symfony\Component\Validator\Constraints\Url;
 
 function constraintUrlOptionRector()
 {
-    $constraint = new Url(['checkDNS' => \Symfony\Component\Validator\Constraints\Url::CHECK_DNS_TYPE_ANY]);
+    $constraint = new Url(['checkDNS' => Url::CHECK_DNS_TYPE_ANY]);
 }
 
 ?>

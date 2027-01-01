@@ -20,13 +20,14 @@ final class EmailMode
 namespace Rector\Symfony\Tests\Symfony52\Rector\Attribute\EmailModeToConstantRector\Fixture;
 
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints\Email;
 
 final class EmailMode
 {
-    #[Assert\Email(mode: \Symfony\Component\Validator\Constraints\Email::VALIDATION_MODE_STRICT)]
+    #[Assert\Email(mode: Email::VALIDATION_MODE_STRICT)]
     public $strict;
 
-    #[Assert\Email(message: 'Invalid', mode: \Symfony\Component\Validator\Constraints\Email::VALIDATION_MODE_HTML5_ALLOW_NO_TLD)]
+    #[Assert\Email(message: 'Invalid', mode: Email::VALIDATION_MODE_HTML5_ALLOW_NO_TLD)]
     public $html5AllowNoTld;
 }
 

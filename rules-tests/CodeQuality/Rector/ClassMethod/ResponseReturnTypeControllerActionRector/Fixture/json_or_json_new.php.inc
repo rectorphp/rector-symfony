@@ -37,7 +37,7 @@ final class JsonOrJsonNew extends AbstractController
     /**
      * @Route()
      */
-    public function jsonAction(): \Symfony\Component\HttpFoundation\JsonResponse
+    public function jsonAction(): JsonResponse
     {
         $jsonResponse = new JsonResponse('yes');
         if (mt_rand(0, 1)) {

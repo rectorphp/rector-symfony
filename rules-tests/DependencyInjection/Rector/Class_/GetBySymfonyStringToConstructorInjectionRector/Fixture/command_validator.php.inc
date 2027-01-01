@@ -19,10 +19,11 @@ final class CommandValidator extends ContainerAwareCommand
 namespace Rector\Symfony\Tests\DependencyInjection\Rector\Class_\GetBySymfonyStringToConstructorInjectionRector\Fixture;
 
 use Symfony\Bundle\FrameworkBundle\Command\ContainerAwareCommand;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class CommandValidator extends ContainerAwareCommand
 {
-    public function __construct(private readonly \Symfony\Component\Validator\Validator\ValidatorInterface $validator)
+    public function __construct(private readonly ValidatorInterface $validator)
     {
         parent::__construct();
     }

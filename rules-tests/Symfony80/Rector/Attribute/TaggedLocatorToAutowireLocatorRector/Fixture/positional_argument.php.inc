@@ -20,13 +20,14 @@ final class PositionalArgument
 
 namespace Rector\Symfony\Tests\Symfony80\Rector\Attribute\TaggedLocatorToAutowireLocatorRector\Fixture;
 
+use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Component\DependencyInjection\Attribute\TaggedLocator;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 
 final class PositionalArgument
 {
     public function __construct(
-        #[\Symfony\Component\DependencyInjection\Attribute\AutowireLocator('app.handler')]
+        #[AutowireLocator('app.handler')]
         private ServiceLocator $handlers
     ) {
     }

@@ -30,13 +30,15 @@ namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\NarrowJsonStreamerAutowir
 
 use Symfony\Component\JsonStreamer\JsonStreamReader;
 use Symfony\Component\JsonStreamer\JsonStreamWriter;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\JsonStreamer\StreamWriterInterface;
 use Symfony\Component\TypeInfo\Type;
 
 final class WriterAndReader
 {
     public function __construct(
-        private \Symfony\Component\JsonStreamer\StreamWriterInterface $jsonStreamWriter,
-        private \Symfony\Component\JsonStreamer\StreamReaderInterface $jsonStreamReader,
+        private StreamWriterInterface $jsonStreamWriter,
+        private StreamReaderInterface $jsonStreamReader,
     ) {
     }
 

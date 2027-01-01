@@ -18,9 +18,10 @@ final class AddInterface implements NotifierInterface
 
 namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\AddAdminRecipientsProviderInterfaceRector\Fixture;
 
+use Symfony\Component\Notifier\AdminRecipientsProviderInterface;
 use Symfony\Component\Notifier\NotifierInterface;
 
-final class AddInterface implements NotifierInterface, \Symfony\Component\Notifier\AdminRecipientsProviderInterface
+final class AddInterface implements NotifierInterface, AdminRecipientsProviderInterface
 {
     public function getAdminRecipients(): array
     {

@@ -67,40 +67,41 @@ use Twig\DeprecatedCallableInfo;
 use Twig\Environment;
 use Twig\Node\Node;
 use Twig\Extension\AbstractExtension;
+use Twig\Attribute\AsTwigFunction;
 
 final class WithOptionsParameter
 {
-    #[\Twig\Attribute\AsTwigFunction(name: 'with_environment', needsEnvironment: true)]
+    #[AsTwigFunction(name: 'with_environment', needsEnvironment: true)]
     public function withEnvironment(Environment $env, $value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFunction(name: 'with_context', needsContext: true)]
+    #[AsTwigFunction(name: 'with_context', needsContext: true)]
     public function withContext(array $context, $value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFunction(name: 'with_charset', needsCharset: true)]
+    #[AsTwigFunction(name: 'with_charset', needsCharset: true)]
     public function withCharset(string $charset, $value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFunction(name: 'with_safe_callback', isSafeCallback: [self::class, 'checkSafeCallback'])]
+    #[AsTwigFunction(name: 'with_safe_callback', isSafeCallback: [self::class, 'checkSafeCallback'])]
     public function withSafeCallback($value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFunction(name: 'with_deprecation_info', deprecationInfo: new DeprecatedCallableInfo('package', 'version'))]
+    #[AsTwigFunction(name: 'with_deprecation_info', deprecationInfo: new DeprecatedCallableInfo('package', 'version'))]
     public function withDeprecationInfo($value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFunction(name: 'with_everything', isSafe: ['html'], needsContext: true, needsCharset: true, needsEnvironment: true)]
+    #[AsTwigFunction(name: 'with_everything', isSafe: ['html'], needsContext: true, needsCharset: true, needsEnvironment: true)]
     public function withEverything(string $charset, Environment $env, array $context, $value)
     {
         return $value;

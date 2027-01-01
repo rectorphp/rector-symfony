@@ -29,6 +29,7 @@ namespace Rector\Symfony\Tests\CodeQuality\Rector\BinaryOp\ResponseStatusCodeRec
 
 use Symfony\Bundle\FrameworkBundle\Client;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Response;
 
 class TestAssertEquals extends TestCase
 {
@@ -38,7 +39,7 @@ class TestAssertEquals extends TestCase
     public function index()
     {
         $this->assertEquals(
-            \Symfony\Component\HttpFoundation\Response::HTTP_OK,
+            Response::HTTP_OK,
             $this->client->getResponse()
                 ->getStatusCode()
 

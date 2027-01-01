@@ -33,10 +33,10 @@ class SomeAnotherController extends Controller
 {
     public function action(FormBuilder $builder)
     {
-        $builder->add('someText', \Rector\Symfony\Tests\Symfony30\Rector\MethodCall\FormTypeInstanceToClassConstRector\Fixture\SomeClass::class);
+        $builder->add('someText', SomeClass::class);
 
         $form = new TextType();
-        $form->add('text', \Rector\Symfony\Tests\Symfony30\Rector\MethodCall\FormTypeInstanceToClassConstRector\Source\AnotherFormTypeClass::class);
+        $form->add('text', AnotherFormTypeClass::class);
     }
 }
 

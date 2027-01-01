@@ -24,7 +24,7 @@ final class Foo
 {
     public function bar(string $id): bool
     {
-        return Ulid::isValid($id, \Symfony\Component\Uid\Ulid::FORMAT_BASE_32);
+        return Ulid::isValid($id, Ulid::FORMAT_BASE_32);
     }
 }
 

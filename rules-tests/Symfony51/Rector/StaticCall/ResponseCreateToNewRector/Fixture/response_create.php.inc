@@ -33,10 +33,10 @@ final class ResponseCreate
 {
     public function run()
     {
-        $response = new \Symfony\Component\HttpFoundation\Response('content', 200);
-        $jsonResponse = new \Symfony\Component\HttpFoundation\JsonResponse(['key' => 'value']);
-        $redirectResponse = new \Symfony\Component\HttpFoundation\RedirectResponse('/home');
-        $streamedResponse = new \Symfony\Component\HttpFoundation\StreamedResponse();
+        $response = new Response('content', 200);
+        $jsonResponse = new JsonResponse(['key' => 'value']);
+        $redirectResponse = new RedirectResponse('/home');
+        $streamedResponse = new StreamedResponse();
     }
 }
 

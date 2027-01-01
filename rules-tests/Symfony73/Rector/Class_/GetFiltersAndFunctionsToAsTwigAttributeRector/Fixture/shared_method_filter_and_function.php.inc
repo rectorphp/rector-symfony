@@ -40,20 +40,22 @@ final class SharedMethodFilterAndFunction extends AbstractExtension
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\GetFiltersAndFunctionsToAsTwigAttributeRector\Fixture;
 
+use Twig\Attribute\AsTwigFilter;
+use Twig\Attribute\AsTwigFunction;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
 final class SharedMethodFilterAndFunction
 {
-    #[\Twig\Attribute\AsTwigFunction(name: 'normalize_string_value')]
+    #[AsTwigFunction(name: 'normalize_string_value')]
     public function normalizeStringValue(string $value): string
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFilter(name: 'simple_array_to_html', isSafe: ['html'])]
-    #[\Twig\Attribute\AsTwigFunction(name: 'simple_array_to_html', isSafe: ['html'])]
+    #[AsTwigFilter(name: 'simple_array_to_html', isSafe: ['html'])]
+    #[AsTwigFunction(name: 'simple_array_to_html', isSafe: ['html'])]
     public function simpleArrayToHtml(array $values): string
     {
         return implode('<br />', $values);

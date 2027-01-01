@@ -30,14 +30,16 @@ use Symfony\Component\Security\Http\Logout\LogoutHandlerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\Security\Http\Event\LogoutEvent;
 
-final class LogoutHandlerWithoutAnyUsage implements \Symfony\Component\EventDispatcher\EventSubscriberInterface
+final class LogoutHandlerWithoutAnyUsage implements EventSubscriberInterface
 {
     /**
      * @var int
      */
     private $value;
-    public function onLogout(\Symfony\Component\Security\Http\Event\LogoutEvent $logoutEvent): void
+    public function onLogout(LogoutEvent $logoutEvent): void
     {
         $this->value = 1000;
     }
@@ -46,7 +48,7 @@ final class LogoutHandlerWithoutAnyUsage implements \Symfony\Component\EventDisp
      */
     public static function getSubscribedEvents(): array
     {
-        return [\Symfony\Component\Security\Http\Event\LogoutEvent::class => 'onLogout'];
+        return [LogoutEvent::class => 'onLogout'];
     }
 }
 

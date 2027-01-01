@@ -26,7 +26,7 @@ final class WithToAdd
 {
     public function getSchedule(RecurringMessage $recurringMessage): Schedule
     {
-        return (new \Symfony\Component\Scheduler\Schedule())->add($recurringMessage);
+        return (new Schedule())->add($recurringMessage);
     }
 }
 

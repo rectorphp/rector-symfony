@@ -31,11 +31,12 @@ final class NestedArrayStrings
 namespace Rector\Symfony\Tests\CodeQuality\Rector\Class_\LoadValidatorMetadataToAttributeRector\Fixture;
 
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints\CardScheme;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
 
 final class NestedArrayStrings
 {
-    #[\Symfony\Component\Validator\Constraints\CardScheme(schemes: ['VISA', 100])]
+    #[CardScheme(schemes: ['VISA', 100])]
     public function getCardNumber()
     {
     }

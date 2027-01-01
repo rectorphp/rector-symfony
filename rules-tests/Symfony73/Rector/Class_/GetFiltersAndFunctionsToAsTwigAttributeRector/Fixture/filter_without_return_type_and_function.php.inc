@@ -37,17 +37,19 @@ final class SomeGetFilterAndFunction extends AbstractExtension
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\GetFiltersAndFunctionsToAsTwigAttributeRector\Fixture;
 
+use Twig\Attribute\AsTwigFilter;
+use Twig\Attribute\AsTwigFunction;
 use Twig\Extension\AbstractExtension;
 
 final class SomeGetFilterAndFunction
 {
-    #[\Twig\Attribute\AsTwigFilter(name: 'some_filter')]
+    #[AsTwigFilter(name: 'some_filter')]
     public function someFilter($value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFunction(name: 'some_function')]
+    #[AsTwigFunction(name: 'some_function')]
     public function someFunction($value)
     {
         return $value;

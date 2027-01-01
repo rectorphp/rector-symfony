@@ -32,16 +32,17 @@ class MultipleMixedMethods implements \Symfony\Component\EventDispatcher\EventSu
 
 namespace Rector\Symfony\Tests\CodeQuality\Rector\Class_\EventSubscriberToAttributeRector\Fixture;
 
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 
 class MultipleMixedMethods
 {
-    #[\Symfony\Component\EventDispatcher\Attribute\AsEventListener(event: \Symfony\Component\HttpKernel\KernelEvents::EXCEPTION)]
+    #[AsEventListener(event: \Symfony\Component\HttpKernel\KernelEvents::EXCEPTION)]
     public function onKernelException(ExceptionEvent $event)
     {
     }
 
-    #[\Symfony\Component\EventDispatcher\Attribute\AsEventListener(event: 'single_event')]
+    #[AsEventListener(event: 'single_event')]
     public function singles()
     {
     }

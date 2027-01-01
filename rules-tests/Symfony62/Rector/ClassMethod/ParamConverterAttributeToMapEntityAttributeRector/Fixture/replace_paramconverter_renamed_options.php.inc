@@ -23,13 +23,14 @@ class ReplaceParamConverterRenamedOptions
 namespace Rector\Symfony\Tests\Symfony62\Rector\ClassMethod\ParamConverterAttributeToMapEntityAttributeRector\Fixture;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\ParamConverter;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 class ReplaceParamConverterRenamedOptions
 {
     #[Route('/blog/{id}')]
-    public function show(#[\Symfony\Bridge\Doctrine\Attribute\MapEntity(mapping: ['id' => 'id'], stripNull: true, evictCache: true)]
+    public function show(#[MapEntity(mapping: ['id' => 'id'], stripNull: true, evictCache: true)]
     Post $post): Response
     {
         return new Response();

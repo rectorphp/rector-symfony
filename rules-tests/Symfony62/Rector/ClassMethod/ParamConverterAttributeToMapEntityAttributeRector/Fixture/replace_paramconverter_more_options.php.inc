@@ -23,13 +23,14 @@ class ReplaceParamConverterWithMoreOptions
 namespace Rector\Symfony\Tests\Symfony62\Rector\ClassMethod\ParamConverterAttributeToMapEntityAttributeRector\Fixture;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\ParamConverter;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 class ReplaceParamConverterWithMoreOptions
 {
     #[Route('/blog/{date}/{slug}')]
-    public function show(#[\Symfony\Bridge\Doctrine\Attribute\MapEntity(exclude: ['date'], objectManager: 'foo')]
+    public function show(#[MapEntity(exclude: ['date'], objectManager: 'foo')]
     Post $post, \DateTime $date): Response
     {
         return new Response();

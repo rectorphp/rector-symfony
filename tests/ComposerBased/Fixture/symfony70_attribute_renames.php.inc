@@ -38,11 +38,11 @@ final class Symfony70AttributeRenames
 <?php
 
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
-use Symfony\Component\Routing\Loader\AnnotationClassLoader;
-use Symfony\Component\Validator\Mapping\Loader\AnnotationLoader;
+use Symfony\Component\Routing\Loader\AttributeClassLoader;
+use Symfony\Component\Validator\Mapping\Loader\AttributeLoader;
 use Symfony\Component\Validator\ValidatorBuilder;
 
-abstract class Symfony70RouteLoader extends \Symfony\Component\Routing\Loader\AttributeClassLoader
+abstract class Symfony70RouteLoader extends AttributeClassLoader
 {
 }
 
@@ -61,12 +61,12 @@ final class Symfony70CacheWarmer implements CacheWarmerInterface
 
 final class Symfony70AttributeRenames
 {
-    public function run(ValidatorBuilder $validatorBuilder): \Symfony\Component\Validator\Mapping\Loader\AttributeLoader
+    public function run(ValidatorBuilder $validatorBuilder): AttributeLoader
     {
         $validatorBuilder->enableAttributeMapping();
         $validatorBuilder->disableAttributeMapping();
 
-        return new \Symfony\Component\Validator\Mapping\Loader\AttributeLoader();
+        return new AttributeLoader();
     }
 }
 

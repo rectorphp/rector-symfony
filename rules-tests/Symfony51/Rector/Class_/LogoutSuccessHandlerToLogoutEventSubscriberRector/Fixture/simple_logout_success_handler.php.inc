@@ -32,8 +32,10 @@ namespace Rector\Symfony\Tests\Symfony51\Rector\Class_\LogoutSuccessHandlerToLog
 
 use Symfony\Component\Security\Http\Logout\LogoutSuccessHandlerInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\Security\Http\Event\LogoutEvent;
 
-final class SimpleLogoutSuccessHandler implements \Symfony\Component\EventDispatcher\EventSubscriberInterface
+final class SimpleLogoutSuccessHandler implements EventSubscriberInterface
 {
     /**
       * @var HttpUtils
@@ -44,7 +46,7 @@ final class SimpleLogoutSuccessHandler implements \Symfony\Component\EventDispat
     {
         $this->httpUtils = $httpUtils;
     }
-    public function onLogout(\Symfony\Component\Security\Http\Event\LogoutEvent $logoutEvent): void
+    public function onLogout(LogoutEvent $logoutEvent): void
     {
         if ($logoutEvent->getResponse() !== null) {
             return;
@@ -57,7 +59,7 @@ final class SimpleLogoutSuccessHandler implements \Symfony\Component\EventDispat
      */
     public static function getSubscribedEvents(): array
     {
-        return [\Symfony\Component\Security\Http\Event\LogoutEvent::class => ['onLogout', 64]];
+        return [LogoutEvent::class => ['onLogout', 64]];
     }
 }
 

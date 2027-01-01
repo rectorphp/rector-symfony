@@ -24,6 +24,7 @@ final class ActionSuffixNoRoute extends AbstractController
 namespace Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\ResponseReturnTypeControllerActionRector\Fixture;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 
 final class ActionSuffixNoRoute extends AbstractController
 {
@@ -32,7 +33,7 @@ final class ActionSuffixNoRoute extends AbstractController
      *
      * @param int $id Entity ID
      */
-    public function deleteEntityAction($id): \Symfony\Component\HttpFoundation\RedirectResponse
+    public function deleteEntityAction($id): RedirectResponse
     {
         return $this->redirectToRoute('some_route', ['id' => $id]);
     }

@@ -33,7 +33,9 @@ class MatchScalarType extends Command
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\InvokableCommandInputAttributeRector\Fixture\DefaultValue;
 
+use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -46,13 +48,13 @@ use Symfony\Component\Console\Output\OutputInterface;
 class MatchScalarType
 {
     public function __invoke(
-        #[\Symfony\Component\Console\Attribute\Argument(name: 'first')]
+        #[Argument(name: 'first')]
         ?int $first = 100,
-        #[\Symfony\Component\Console\Attribute\Argument(name: 'second')]
+        #[Argument(name: 'second')]
         float $second = 200.5,
-        #[\Symfony\Component\Console\Attribute\Option(name: 'third')]
+        #[Option(name: 'third')]
         int $third = 200,
-        #[\Symfony\Component\Console\Attribute\Option(name: 'fourth')]
+        #[Option(name: 'fourth')]
         float $fourth = 400.5
     ): int
     {

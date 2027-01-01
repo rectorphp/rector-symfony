@@ -21,14 +21,16 @@ final class UntypedClosure
 namespace Rector\Symfony\Tests\Symfony73\Rector\MethodCall\CommandSetCodeClosureTypesRector\Fixture;
 
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 
 final class UntypedClosure
 {
     public function run(Command $command): void
     {
-        $command->setCode(function (\Symfony\Component\Console\Input\InputInterface $input, \Symfony\Component\Console\Output\OutputInterface $output): int {
+        $command->setCode(function (InputInterface $input, OutputInterface $output): int {
             $output->writeln('hello');
-            return \Symfony\Component\Console\Command\Command::SUCCESS;
+            return Command::SUCCESS;
         });
     }
 }

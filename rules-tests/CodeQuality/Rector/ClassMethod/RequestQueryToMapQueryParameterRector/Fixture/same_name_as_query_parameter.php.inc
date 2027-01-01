@@ -21,12 +21,13 @@ namespace Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\RequestQueryToMapQ
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 
 final class SameNameController extends AbstractController
 {
     public function myAction(
         Request $request,
-        #[\Symfony\Component\HttpKernel\Attribute\MapQueryParameter]
+        #[MapQueryParameter]
         int $platformId = 0
     ): void
     {

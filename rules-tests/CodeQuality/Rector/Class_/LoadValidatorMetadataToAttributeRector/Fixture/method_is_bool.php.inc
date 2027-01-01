@@ -35,7 +35,7 @@ use Symfony\Component\Validator\Constraints\IsTrue;
 
 final class MethodIsBool
 {
-    #[\Symfony\Component\Validator\Constraints\IsTrue(message: 'Must be something')]
+    #[IsTrue(message: 'Must be something')]
     public function isEnabled()
     {
     }
