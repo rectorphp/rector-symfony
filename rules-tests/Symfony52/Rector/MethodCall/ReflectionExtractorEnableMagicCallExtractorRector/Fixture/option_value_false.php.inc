@@ -29,7 +29,7 @@ class OptionValueFalse
     {
         $reflectionExtractor = new ReflectionExtractor();
         $readInfo = $reflectionExtractor->getReadInfo(Dummy::class, 'bar', [
-            'enable_magic_methods_extraction' => \Symfony\Component\PropertyInfo\Extractor\ReflectionExtractor::MAGIC_GET | \Symfony\Component\PropertyInfo\Extractor\ReflectionExtractor::MAGIC_SET,
+            'enable_magic_methods_extraction' => ReflectionExtractor::MAGIC_GET | ReflectionExtractor::MAGIC_SET,
         ]);
     }
 }

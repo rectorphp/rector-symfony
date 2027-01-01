@@ -33,6 +33,7 @@ final class KeepBuiltinConvertCustom extends AbstractExtension
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\GetFiltersAndFunctionsToAsTwigAttributeRector\Fixture;
 
+use Twig\Attribute\AsTwigFunction;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -51,7 +52,7 @@ final class KeepBuiltinConvertCustom extends AbstractExtension
         return $template;
     }
 
-    #[\Twig\Attribute\AsTwigFunction(name: 'custom_function')]
+    #[AsTwigFunction(name: 'custom_function')]
     public function customFunction($value)
     {
         return $value;

@@ -22,13 +22,14 @@ final class WithFqnRoute extends Controller
 namespace Rector\Symfony\Tests\Symfony30\Rector\ClassMethod\GetRequestRector\Fixture;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Component\HttpFoundation\Request;
 
 final class WithFqnRoute extends Controller
 {
     /**
      * @\Symfony\Component\Routing\Annotation\Route("/some-action", name="some_action")
      */
-    public function someAction(\Symfony\Component\HttpFoundation\Request $request)
+    public function someAction(Request $request)
     {
         return $request->getSomething();
     }

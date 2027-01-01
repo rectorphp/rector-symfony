@@ -28,7 +28,7 @@ final class CreateFormVariable extends Controller
     public function action()
     {
         $someType = new SomeFormType();
-        $form = $this->createForm(\Rector\Symfony\Tests\Symfony30\Rector\MethodCall\FormTypeInstanceToClassConstRector\Source\SomeFormType::class);
+        $form = $this->createForm(SomeFormType::class);
     }
 }
 

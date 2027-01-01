@@ -26,7 +26,7 @@ final class Replace extends NotBlank
 {
     public function __construct(array $options = null, string $message = null, bool $allowNull = null, callable $normalizer = null, array $groups = null, mixed $payload = null)
     {
-        $message = \Symfony\Component\Validator\Constraints\NotBlank::ERROR_NAMES;
+        $message = NotBlank::ERROR_NAMES;
 
         parent::__construct($options, $message, $allowNull, $normalizer, $groups, $payload);
     }

@@ -42,14 +42,16 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Attribute\Argument;
+use Symfony\Component\Console\Attribute\Option;
 
 #[AsCommand(name: 'some_name')]
 final class SomeCommandWithMethodChaining
 {
     public function __invoke(
-        #[\Symfony\Component\Console\Attribute\Argument(name: 'argument', description: 'Argument description')]
+        #[Argument(name: 'argument', description: 'Argument description')]
         string $argument,
-        #[\Symfony\Component\Console\Attribute\Option(name: 'option', shortcut: 'o', mode: InputOption::VALUE_NONE, description: 'Option description')]
+        #[Option(name: 'option', shortcut: 'o', mode: InputOption::VALUE_NONE, description: 'Option description')]
         bool $option = false
     ): int
     {

@@ -38,6 +38,7 @@ class NameFromConstant extends Command
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\InvokableCommandInputAttributeRector\Fixture;
 
+use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -52,7 +53,7 @@ class NameFromConstant
 {
     private const string ARGUMENT_NAME = 'name';
     public function __invoke(
-        #[\Symfony\Component\Console\Attribute\Argument(name: self::ARGUMENT_NAME, description: 'The name of the person to greet.')]
+        #[Argument(name: self::ARGUMENT_NAME, description: 'The name of the person to greet.')]
         ?string $name,
         OutputInterface $output
     ): int

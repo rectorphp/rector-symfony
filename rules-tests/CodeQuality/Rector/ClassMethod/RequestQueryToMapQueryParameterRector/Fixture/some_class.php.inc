@@ -26,14 +26,15 @@ namespace Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\RequestQueryToMapQ
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 
 final class SomeClassController extends AbstractController
 {
     public function list(
         Request $request,
-        #[\Symfony\Component\HttpKernel\Attribute\MapQueryParameter]
+        #[MapQueryParameter]
         int $page = 1,
-        #[\Symfony\Component\HttpKernel\Attribute\MapQueryParameter(name: 'published')]
+        #[MapQueryParameter(name: 'published')]
         bool $isPublished = false
     ): Response
     {

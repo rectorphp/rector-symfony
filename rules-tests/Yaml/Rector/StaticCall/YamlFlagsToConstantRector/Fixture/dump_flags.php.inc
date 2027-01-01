@@ -25,8 +25,8 @@ final class DumpFlags
 {
     public function run(array $data)
     {
-        $object = Yaml::dump($data, 2, 4, \Symfony\Component\Yaml\Yaml::DUMP_OBJECT);
-        $exception = Yaml::dump($data, 2, 4, \Symfony\Component\Yaml\Yaml::DUMP_EXCEPTION_ON_INVALID_TYPE);
+        $object = Yaml::dump($data, 2, 4, Yaml::DUMP_OBJECT);
+        $exception = Yaml::dump($data, 2, 4, Yaml::DUMP_EXCEPTION_ON_INVALID_TYPE);
     }
 }
 

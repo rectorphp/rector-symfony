@@ -32,13 +32,14 @@ final class AnnotationsToAttributes
 
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Contracts\Service\Attribute\Required;
 
 final class AnnotationsToAttributes
 {
     #[Assert\NotBlank]
     private $name;
 
-    #[\Symfony\Contracts\Service\Attribute\Required]
+    #[Required]
     public function setName(string $name): void
     {
         $this->name = $name;

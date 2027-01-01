@@ -20,13 +20,14 @@ final class SomePresenter
 namespace Rector\Symfony\Tests\Symfony30\Rector\Form\StringFormTypeToClassRector\FixtureWithContainer;
 
 use Symfony\Component\Form\FormBuilder;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 
 final class SomePresenter
 {
     public function action()
     {
         $formBuilder = new FormBuilder();
-        $formBuilder->add('task', \Vich\UploaderBundle\Form\Type\VichImageType::class);
+        $formBuilder->add('task', VichImageType::class);
     }
 }
 

@@ -22,13 +22,14 @@ namespace Rector\Symfony\Tests\Symfony82\Rector\MethodCall\RedispatchMessageToTr
 
 use Symfony\Component\Messenger\Message\RedispatchMessage;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\Messenger\Stamp\TransportNamesStamp;
 
 final class RedispatchMessageClass
 {
     public function run(MessageBusInterface $bus, object $message): void
     {
-        $bus->dispatch($message, [new \Symfony\Component\Messenger\Stamp\TransportNamesStamp('async')]);
-        $bus->dispatch($message, [new \Symfony\Component\Messenger\Stamp\TransportNamesStamp(['async', 'sync'])]);
+        $bus->dispatch($message, [new TransportNamesStamp('async')]);
+        $bus->dispatch($message, [new TransportNamesStamp(['async', 'sync'])]);
     }
 }
 

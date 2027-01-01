@@ -50,7 +50,7 @@ final class HandleViewTrait extends AbstractController
     /**
      * @Route()
      */
-    public function sendAction(): \Symfony\Component\HttpFoundation\JsonResponse|\Symfony\Component\HttpFoundation\Response
+    public function sendAction(): JsonResponse|Response
     {
         if (mt_rand(0, 1)) {
             return new JsonResponse('disabled');

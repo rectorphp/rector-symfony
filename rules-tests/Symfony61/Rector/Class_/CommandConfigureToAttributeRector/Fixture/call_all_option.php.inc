@@ -25,10 +25,11 @@ final class CallAllOptions extends \Symfony\Component\Console\Command\Command
 
 namespace Rector\Symfony\Tests\Symfony61\Rector\Class_\CommandConfigureToAttributeRector\Fixture;
 
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'sunshine', description: 'Some description', aliases: ['first', 'second'], hidden: false)]
+#[AsCommand(name: 'sunshine', description: 'Some description', aliases: ['first', 'second'], hidden: false)]
 final class CallAllOptions extends \Symfony\Component\Console\Command\Command
 {
     public function configure()

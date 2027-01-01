@@ -37,23 +37,24 @@ final class WithFirstClassCallableFilter extends AbstractExtension
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\GetFiltersAndFunctionsToAsTwigAttributeRector\Fixture;
 
+use Twig\Attribute\AsTwigFilter;
 use Twig\Extension\AbstractExtension;
 
 final class WithFirstClassCallableFilter
 {
-    #[\Twig\Attribute\AsTwigFilter(name: 'some_filter')]
+    #[AsTwigFilter(name: 'some_filter')]
     public function someFilter($value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFilter(name: 'another_filter')]
+    #[AsTwigFilter(name: 'another_filter')]
     public function anotherFilter($value)
     {
         return $value;
     }
 
-    #[\Twig\Attribute\AsTwigFilter(name: 'third_filter')]
+    #[AsTwigFilter(name: 'third_filter')]
     public function thirdFilter($value)
     {
         return $value;

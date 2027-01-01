@@ -26,15 +26,16 @@ namespace Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\RequestQueryToMapQ
 use Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\RequestQueryToMapQueryParameterRector\Source\Status;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 
 final class GetEnumController extends AbstractController
 {
     public function list(
         Request $request,
-        #[\Symfony\Component\HttpKernel\Attribute\MapQueryParameter]
-        ?\Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\RequestQueryToMapQueryParameterRector\Source\Status $status = null,
-        #[\Symfony\Component\HttpKernel\Attribute\MapQueryParameter(name: 'fallback')]
-        \Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\RequestQueryToMapQueryParameterRector\Source\Status $fallbackStatus = Status::Draft
+        #[MapQueryParameter]
+        ?Status $status = null,
+        #[MapQueryParameter(name: 'fallback')]
+        Status $fallbackStatus = Status::Draft
     ): void
     {
         var_dump($status, $fallbackStatus);

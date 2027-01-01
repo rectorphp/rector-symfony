@@ -15,8 +15,9 @@ class ClassThatExtendsAbstractClassThatImplementsHandler extends AbstractClassWi
 namespace Rector\Symfony\Tests\Symfony62\Rector\Class_\MessageHandlerInterfaceToAttributeRector\Fixture;
 
 use Rector\Symfony\Tests\Symfony62\Rector\Class_\MessageHandlerInterfaceToAttributeRector\Source\AbstractClassWithHandlerInterface;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
-#[\Symfony\Component\Messenger\Attribute\AsMessageHandler]
+#[AsMessageHandler]
 class ClassThatExtendsAbstractClassThatImplementsHandler extends AbstractClassWithHandlerInterface
 {
 }

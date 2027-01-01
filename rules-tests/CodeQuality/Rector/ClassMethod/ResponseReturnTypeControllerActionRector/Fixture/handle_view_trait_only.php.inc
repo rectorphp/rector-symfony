@@ -29,6 +29,7 @@ namespace Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\ResponseReturnType
 
 use Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\ResponseReturnTypeControllerActionRector\Source\ControllerTrait;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 final class HandleViewTraitOnly extends AbstractController
@@ -38,7 +39,7 @@ final class HandleViewTraitOnly extends AbstractController
     /**
      * @Route()
      */
-    public function listAction(): \Symfony\Component\HttpFoundation\Response
+    public function listAction(): Response
     {
         $view = $this->view(['ok' => true]);
 

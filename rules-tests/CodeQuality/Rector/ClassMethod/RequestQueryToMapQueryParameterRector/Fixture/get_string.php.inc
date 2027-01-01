@@ -24,14 +24,15 @@ namespace Rector\Symfony\Tests\CodeQuality\Rector\ClassMethod\RequestQueryToMapQ
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 
 final class GetStringController extends AbstractController
 {
     public function search(
         Request $request,
-        #[\Symfony\Component\HttpKernel\Attribute\MapQueryParameter(name: 'q')]
+        #[MapQueryParameter(name: 'q')]
         string $term = '',
-        #[\Symfony\Component\HttpKernel\Attribute\MapQueryParameter]
+        #[MapQueryParameter]
         string $sort = 'date'
     ): void
     {

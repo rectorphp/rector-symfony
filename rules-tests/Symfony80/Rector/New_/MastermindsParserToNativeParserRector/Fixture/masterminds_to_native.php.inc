@@ -19,12 +19,13 @@ final class MastermindsToNative
 namespace Rector\Symfony\Tests\Symfony80\Rector\New_\MastermindsParserToNativeParserRector\Fixture;
 
 use Symfony\Component\HtmlSanitizer\Parser\MastermindsParser;
+use Symfony\Component\HtmlSanitizer\Parser\NativeParser;
 
 final class MastermindsToNative
 {
     public function run()
     {
-        return new \Symfony\Component\HtmlSanitizer\Parser\NativeParser();
+        return new NativeParser();
     }
 }
 

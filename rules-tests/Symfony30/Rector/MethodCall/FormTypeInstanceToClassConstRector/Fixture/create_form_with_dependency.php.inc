@@ -31,7 +31,7 @@ class TaskType extends AbstractType
     public function buildForm(FormBuilderInterface $formBuilder, array $options)
     {
         $formBuilder->add('tags', 'collection', [
-            'entry_type' => \Rector\Symfony\Tests\Symfony30\Rector\MethodCall\FormTypeInstanceToClassConstRector\Source\TagType::class
+            'entry_type' => TagType::class
         ]);
     }
 }

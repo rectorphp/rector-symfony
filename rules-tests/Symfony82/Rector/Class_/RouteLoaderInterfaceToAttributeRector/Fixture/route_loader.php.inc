@@ -19,8 +19,9 @@ final class SomeRouteLoader implements RouteLoaderInterface, \Countable
 namespace Rector\Symfony\Tests\Symfony82\Rector\Class_\RouteLoaderInterfaceToAttributeRector\Fixture;
 
 use Symfony\Bundle\FrameworkBundle\Routing\RouteLoaderInterface;
+use Symfony\Component\Routing\Attribute\AsRouteLoader;
 
-#[\Symfony\Component\Routing\Attribute\AsRouteLoader]
+#[AsRouteLoader]
 final class SomeRouteLoader implements \Countable
 {
     public function count(): int

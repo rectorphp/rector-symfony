@@ -24,6 +24,7 @@ class PermissionCollectionType extends AbstractType
 namespace Rector\Symfony\Tests\Symfony30\Rector\ClassMethod\FormTypeGetParentRector\Fixture;
 
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 
 class PermissionCollectionType extends AbstractType
 {
@@ -34,7 +35,7 @@ class PermissionCollectionType extends AbstractType
 
     public function getParent()
     {
-        return \Symfony\Component\Form\Extension\Core\Type\CollectionType::class;
+        return CollectionType::class;
     }
 }
 

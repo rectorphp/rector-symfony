@@ -23,9 +23,10 @@ final class SomeCommandWithDefaults extends Command
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\CommandDefaultNameAndDescriptionToAsCommandAttributeRector\Fixture;
 
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 
-#[\Symfony\Component\Console\Attribute\AsCommand(name: 'app:some-command', description: 'This is some command description')]
+#[AsCommand(name: 'app:some-command', description: 'This is some command description')]
 final class SomeCommandWithDefaults extends Command
 {
 }

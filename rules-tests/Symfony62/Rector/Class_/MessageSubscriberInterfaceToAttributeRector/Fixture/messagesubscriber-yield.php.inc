@@ -40,17 +40,18 @@ namespace Rector\Symfony\Tests\Symfony62\Rector\Class_\MessageSubscriberInterfac
 
 use App\Message\OtherSmsNotification;
 use App\Message\SmsNotification;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Messenger\Handler\MessageSubscriberInterface;
 
 class SmsNotificationHandler
 {
-    #[\Symfony\Component\Messenger\Attribute\AsMessageHandler]
+    #[AsMessageHandler]
     public function handleSmsNotification(SmsNotification $message)
     {
         // ...
     }
 
-    #[\Symfony\Component\Messenger\Attribute\AsMessageHandler(priority: 12, bus: 'messenger.bus.default')]
+    #[AsMessageHandler(priority: 12, bus: 'messenger.bus.default')]
     public function handleOtherSmsNotification(OtherSmsNotification $message)
     {
         // ...

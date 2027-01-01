@@ -27,9 +27,10 @@ namespace Rector\Symfony\Tests\Symfony62\Rector\ClassMethod\ArgumentValueResolve
 
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Controller\ArgumentValueResolverInterface;
+use Symfony\Component\HttpKernel\Controller\ValueResolverInterface;
 use Symfony\Component\HttpKernel\ControllerMetadata\ArgumentMetadata;
 
-final class Replace implements \Symfony\Component\HttpKernel\Controller\ValueResolverInterface
+final class Replace implements ValueResolverInterface
 {
     public function resolve(Request $request, ArgumentMetadata $argument): iterable
     {

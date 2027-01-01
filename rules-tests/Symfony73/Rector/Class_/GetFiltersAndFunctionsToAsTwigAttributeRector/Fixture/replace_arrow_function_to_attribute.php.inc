@@ -24,13 +24,15 @@ final class CommandExtension extends AbstractExtension
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\GetFiltersAndFunctionsToAsTwigAttributeRector\Fixture;
 
+use Twig\Attribute\AsTwigFilter;
 use Twig\Extension\AbstractExtension;
 
 final class CommandExtension
 {
-    #[\Twig\Attribute\AsTwigFilter(name: 'commandStatus')]
+    #[AsTwigFilter(name: 'commandStatus')]
     public function commandStatus(?array $cronData): string
     {
         return 'table-danger';
     }
 }
+

@@ -33,12 +33,13 @@ namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\AuthorizationCheckerToAcc
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface;
 
 final class NonPromotedPropertyVoter extends Voter
 {
-    private \Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface $accessDecisionManager;
+    private AccessDecisionManagerInterface $accessDecisionManager;
 
-    public function __construct(\Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface $accessDecisionManager)
+    public function __construct(AccessDecisionManagerInterface $accessDecisionManager)
     {
         $this->accessDecisionManager = $accessDecisionManager;
     }

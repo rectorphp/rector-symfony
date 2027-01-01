@@ -27,10 +27,10 @@ final class ReferenceTypes
 {
     public function run(UrlGeneratorInterface $urlGenerator)
     {
-        $absolute = $urlGenerator->generate('homepage', [], \Symfony\Component\Routing\Generator\UrlGeneratorInterface::ABSOLUTE_URL);
-        $path = $urlGenerator->generate('homepage', [], \Symfony\Component\Routing\Generator\UrlGeneratorInterface::ABSOLUTE_PATH);
-        $relative = $urlGenerator->generate('homepage', [], \Symfony\Component\Routing\Generator\UrlGeneratorInterface::RELATIVE_PATH);
-        $network = $urlGenerator->generate('homepage', [], \Symfony\Component\Routing\Generator\UrlGeneratorInterface::NETWORK_PATH);
+        $absolute = $urlGenerator->generate('homepage', [], UrlGeneratorInterface::ABSOLUTE_URL);
+        $path = $urlGenerator->generate('homepage', [], UrlGeneratorInterface::ABSOLUTE_PATH);
+        $relative = $urlGenerator->generate('homepage', [], UrlGeneratorInterface::RELATIVE_PATH);
+        $network = $urlGenerator->generate('homepage', [], UrlGeneratorInterface::NETWORK_PATH);
     }
 }
 

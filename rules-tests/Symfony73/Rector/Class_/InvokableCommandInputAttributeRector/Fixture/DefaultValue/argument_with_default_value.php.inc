@@ -30,7 +30,9 @@ class ArgumentWithDefaultValue extends Command
 
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\InvokableCommandInputAttributeRector\Fixture\DefaultValue;
 
+use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -42,11 +44,11 @@ use Symfony\Component\Console\Output\OutputInterface;
 class ArgumentWithDefaultValue
 {
     public function __invoke(
-        #[\Symfony\Component\Console\Attribute\Argument(name: 'first')]
+        #[Argument(name: 'first')]
         ?string $first = 'optional value',
-        #[\Symfony\Component\Console\Attribute\Argument(name: 'second')]
+        #[Argument(name: 'second')]
         string $second = 'required value',
-        #[\Symfony\Component\Console\Attribute\Option(name: 'third')]
+        #[Option(name: 'third')]
         string $third = 'third value'
     ): int
     {

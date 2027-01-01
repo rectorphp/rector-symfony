@@ -20,13 +20,14 @@ final class NamedTagArgument
 
 namespace Rector\Symfony\Tests\Symfony80\Rector\Attribute\TaggedLocatorToAutowireLocatorRector\Fixture;
 
+use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Component\DependencyInjection\Attribute\TaggedLocator;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 
 final class NamedTagArgument
 {
     public function __construct(
-        #[\Symfony\Component\DependencyInjection\Attribute\AutowireLocator(services: 'app.handler', indexAttribute: 'key')]
+        #[AutowireLocator(services: 'app.handler', indexAttribute: 'key')]
         private ServiceLocator $handlers
     ) {
     }

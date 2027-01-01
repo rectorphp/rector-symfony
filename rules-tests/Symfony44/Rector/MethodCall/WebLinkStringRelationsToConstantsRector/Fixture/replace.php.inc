@@ -54,17 +54,17 @@ class SomeClass
     public function run(string $dynamicRelation)
     {
         // 1. Constructor replacement (4.4 constants)
-        $link1 = new Link(\Symfony\Component\WebLink\Link::REL_PRELOAD, 'https://example.com');
+        $link1 = new Link(Link::REL_PRELOAD, 'https://example.com');
 
         // 2. Constructor replacement (6.3 constants)
-        $link2 = new Link(\Symfony\Component\WebLink\Link::REL_ABOUT, 'https://example.com');
+        $link2 = new Link(Link::REL_ABOUT, 'https://example.com');
 
         // 3. Method calls
-        $link3 = (new Link(\Symfony\Component\WebLink\Link::REL_ALTERNATE, 'https://example.com'))->withRel(\Symfony\Component\WebLink\Link::REL_NEXT);
-        $link4 = $link3->withoutRel(\Symfony\Component\WebLink\Link::REL_DNS_PREFETCH);
+        $link3 = (new Link(Link::REL_ALTERNATE, 'https://example.com'))->withRel(Link::REL_NEXT);
+        $link4 = $link3->withoutRel(Link::REL_DNS_PREFETCH);
 
         // 4. Weird mappings that don't follow the standard uppercase pattern
-        $link5 = (new Link(\Symfony\Component\WebLink\Link::REL_P_3_PV_1, 'https://example.com'))->withRel(\Symfony\Component\WebLink\Link::REL_OPENID_2_LOCAL_ID);
+        $link5 = (new Link(Link::REL_P_3_PV_1, 'https://example.com'))->withRel(Link::REL_OPENID_2_LOCAL_ID);
 
         // --- SKIPPED CASES (These should NOT be replaced) ---
 
@@ -86,3 +86,4 @@ class SomeClass
         $otherClass->withRel('preload');
     }
 }
+

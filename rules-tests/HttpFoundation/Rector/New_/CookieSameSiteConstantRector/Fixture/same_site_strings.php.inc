@@ -26,9 +26,9 @@ final class SameSiteStrings
 {
     public function run(Cookie $cookie)
     {
-        $new = new Cookie('name', 'value', 0, '/', null, false, true, false, \Symfony\Component\HttpFoundation\Cookie::SAMESITE_LAX);
-        $created = Cookie::create('name', 'value', 0, '/', null, false, true, false, \Symfony\Component\HttpFoundation\Cookie::SAMESITE_NONE);
-        $with = $cookie->withSameSite(\Symfony\Component\HttpFoundation\Cookie::SAMESITE_STRICT);
+        $new = new Cookie('name', 'value', 0, '/', null, false, true, false, Cookie::SAMESITE_LAX);
+        $created = Cookie::create('name', 'value', 0, '/', null, false, true, false, Cookie::SAMESITE_NONE);
+        $with = $cookie->withSameSite(Cookie::SAMESITE_STRICT);
     }
 }
 

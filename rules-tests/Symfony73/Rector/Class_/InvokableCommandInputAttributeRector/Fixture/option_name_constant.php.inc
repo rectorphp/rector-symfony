@@ -46,6 +46,8 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Attribute\Argument;
+use Symfony\Component\Console\Attribute\Option;
 
 #[AsCommand(name: 'some_name')]
 final class OptionNameConstant
@@ -54,9 +56,9 @@ final class OptionNameConstant
 
     private const OPTION_NAME = 'some-option';
     public function __invoke(
-        #[\Symfony\Component\Console\Attribute\Argument(name: self::ARGUMENT_NAME)]
+        #[Argument(name: self::ARGUMENT_NAME)]
         ?string $someArgument,
-        #[\Symfony\Component\Console\Attribute\Option(name: self::OPTION_NAME)]
+        #[Option(name: self::OPTION_NAME)]
         $someOption
     ): int
     {

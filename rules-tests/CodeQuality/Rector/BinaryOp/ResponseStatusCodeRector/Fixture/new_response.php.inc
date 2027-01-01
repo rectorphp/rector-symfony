@@ -24,7 +24,7 @@ final class NewResponse
 {
     public function index()
     {
-        return new Response('some_content', \Symfony\Component\HttpFoundation\Response::HTTP_OK);
+        return new Response('some_content', Response::HTTP_OK);
     }
 }
 

@@ -21,6 +21,7 @@ final class SomeTest extends TestCase
 
 namespace Rector\Symfony\Tests\Symfony34\Rector\Closure\ContainerGetNameToTypeInTestsRector\Fixture;
 
+use App\Some\Type;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -30,7 +31,7 @@ final class SomeTest extends TestCase
     {
         /** @var ContainerInterface $container */
         $container = $this->getContainer();
-        $someClass = $container->get(\App\Some\Type::class);
+        $someClass = $container->get(Type::class);
     }
 }
 

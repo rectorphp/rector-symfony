@@ -30,6 +30,7 @@ class ImplicitNoValueBoolOption extends Command
 namespace Rector\Symfony\Tests\Symfony73\Rector\Class_\InvokableCommandInputAttributeRector\Fixture\DefaultValue;
 
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -42,7 +43,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 class ImplicitNoValueBoolOption
 {
     public function __invoke(
-        #[\Symfony\Component\Console\Attribute\Option(name: 'third', mode: InputOption::VALUE_NONE)]
+        #[Option(name: 'third', mode: InputOption::VALUE_NONE)]
         bool $third = false
     ): int
     {

@@ -24,11 +24,12 @@ final class PromotedProperty
 namespace Rector\Symfony\Tests\Symfony80\Rector\Class_\NarrowRateLimiterFactoryAutowiringTypeRector\Fixture;
 
 use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
 final class PromotedProperty
 {
     public function __construct(
-        private readonly \Symfony\Component\RateLimiter\RateLimiterFactoryInterface $apiLimiter
+        private readonly RateLimiterFactoryInterface $apiLimiter
     ) {
     }
 

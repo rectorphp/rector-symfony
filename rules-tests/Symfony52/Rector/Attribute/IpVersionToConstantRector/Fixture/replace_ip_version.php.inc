@@ -27,21 +27,22 @@ final class AnotherClass
 namespace Rector\Symfony\Tests\Symfony52\Rector\Attribute\IpVersionToConstantRector\Fixture;
 
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints\Ip;
 
 final class SomeClass
 {
-    #[Assert\Ip(version: \Symfony\Component\Validator\Constraints\Ip::ALL)]
+    #[Assert\Ip(version: Ip::ALL)]
     public $ip;
 }
 
 final class OtherClass
 {
-    #[Assert\Ip(version: \Symfony\Component\Validator\Constraints\Ip::V4)]
+    #[Assert\Ip(version: Ip::V4)]
     public $ip;
 }
 
 final class AnotherClass
 {
-    #[Assert\Ip(version: \Symfony\Component\Validator\Constraints\Ip::V6)]
+    #[Assert\Ip(version: Ip::V6)]
     public $ip;
 }

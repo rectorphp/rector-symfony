@@ -23,11 +23,12 @@ final class ClassWithNamedService2 extends Controller
 namespace Rector\Symfony\Tests\Symfony28\Rector\MethodCall\GetToConstructorInjectionRector\Fixture;
 
 use Rector\Symfony\Tests\Symfony28\Rector\MethodCall\GetToConstructorInjectionRector\Source\Anything;
+use Rector\Symfony\Tests\Symfony28\Rector\MethodCall\GetToConstructorInjectionRector\Source\Something;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 
 final class ClassWithNamedService2 extends Controller
 {
-    public function __construct(private readonly \Rector\Symfony\Tests\Symfony28\Rector\MethodCall\GetToConstructorInjectionRector\Source\Something $something, private readonly \Rector\Symfony\Tests\Symfony28\Rector\MethodCall\GetToConstructorInjectionRector\Source\Anything $anything)
+    public function __construct(private readonly Something $something, private readonly Anything $anything)
     {
     }
     public function render()

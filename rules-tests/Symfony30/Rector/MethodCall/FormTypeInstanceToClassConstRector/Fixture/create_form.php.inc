@@ -26,7 +26,7 @@ final class SomeController extends Controller
 {
     public function action()
     {
-        $form = $this->createForm(\Rector\Symfony\Tests\Symfony30\Rector\MethodCall\FormTypeInstanceToClassConstRector\Source\SomeFormType::class);
+        $form = $this->createForm(SomeFormType::class);
     }
 }
 
