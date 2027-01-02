@@ -31,8 +31,6 @@ final readonly class CreateFormTypeOptionsArgMover
         string $className,
         array $argNodes
     ): ?MethodCall {
-        $namesToArgs = $this->resolveNamesToArgs($className, $argNodes);
-
         // set default data in between
         if ($position + 1 !== $optionsPosition && ! isset($methodCall->args[$position + 1])) {
             $methodCall->args[$position + 1] = new Arg($this->nodeFactory->createNull());
@@ -40,6 +38,8 @@ final readonly class CreateFormTypeOptionsArgMover
 
         // @todo decopule and name, so I know what it is
         if (! isset($methodCall->args[$optionsPosition])) {
+            $namesToArgs = $this->resolveNamesToArgs($className, $argNodes);
+
             $array = new Array_();
             foreach ($namesToArgs as $name => $arg) {
                 $array->items[] = new ArrayItem($arg->value, new String_($name));
